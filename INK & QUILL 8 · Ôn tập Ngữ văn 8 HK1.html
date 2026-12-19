@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>INK &amp; QUILL 8 · Ôn tập Ngữ văn 8 HK1</title>
+<style>
+  :root {
+    --bg: #120d1d;
+    --card: #1d1630;
+    --card-2: #261d3e;
+    --border: rgba(245, 196, 81, 0.24);
+    --text: #fbf6eb;
+    --muted: #c2b6d9;
+    --gold: #f5c451;
+    --amber: #f59e0b;
+    --emerald: #34d399;
+    --rose: #fb7185;
+    --sky: #38bdf8;
+    --shadow: 0 18px 40px rgba(0,0,0,0.42);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh; color: var(--text);
+    background: radial-gradient(circle at 18% 0%, #2c1e4a 0%, #120d1d 56%, #0b0812 100%);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  button, input, textarea, select { font-family: inherit; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 16px 42px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(18, 13, 29, 0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1040px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold), #e879f9);
+    display: grid; place-items: center; font-size: 20px; color: #191026; font-weight: 800;
+    box-shadow: 0 0 18px rgba(245,196,81,0.3);
+  }
+  .brand h1 { margin: 0; font-size: 16px; letter-spacing: .4px; }
+  .brand small { display: block; font-size: 11px; color: var(--muted); }
+  .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(29,22,48,0.9); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--text);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pill.timer { border-color: rgba(245,196,81,0.65); color: #fde68a; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+    padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: transform .12s ease, background .15s ease, border-color .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--gold); background: #312550; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #f5c451, #f59e0b); color: #1a1126; border: none; }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.07); background: linear-gradient(135deg, #fde047, #fbbf24); }
+  .btn-rose { background: linear-gradient(135deg, #f43f5e, #c026d3); color: #fff; border: none; }
+  .btn-ghost { background: transparent; border-color: rgba(194,182,217,0.28); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+  .card {
+    background: linear-gradient(180deg, rgba(29,22,48,0.96), rgba(21,15,36,0.96));
+    border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; padding: 26px; margin-top: 12px; }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+  .hero h2 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  .grad-text { background: linear-gradient(90deg, #fde047, #f5c451, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); margin: 0 0 14px; line-height: 1.55; }
+  .login-box { background: rgba(11,8,18,0.62); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  .field input, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: #120d1d; color: var(--text); font-size: 14px; outline: none; line-height: 1.5;
+  }
+  .field input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,196,81,0.16); }
+  .err { color: #fda4af; font-size: 12px; margin-top: 6px; min-height: 16px; }
+
+  .badge {
+    display: inline-flex; align-items: center; width: fit-content;
+    font-size: 11px; padding: 4px 9px; border-radius: 999px; font-weight: 700;
+    background: rgba(245,196,81,0.16); color: #fde68a; border: 1px solid rgba(245,196,81,0.38);
+  }
+  .badge.emerald { background: rgba(52,211,153,0.16); color: #a7f3d0; border-color: rgba(52,211,153,0.35); }
+  .badge.rose { background: rgba(251,113,133,0.18); color: #fecdd3; border-color: rgba(251,113,133,0.4); }
+
+  .grid { display: grid; gap: 14px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+  .mode-banner {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin: 14px 0; padding: 14px 18px;
+    background: linear-gradient(120deg, rgba(245,196,81,0.14), rgba(192,38,211,0.12));
+    border: 1px solid rgba(245,196,81,0.35); border-radius: 14px;
+  }
+  .stage-card {
+    padding: 16px; border-radius: 14px; background: var(--card);
+    border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    transition: transform .14s ease, border-color .14s ease;
+  }
+  .stage-card:hover { border-color: var(--gold); }
+  .stage-tag { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .6px; }
+  .stage-title { font-size: 16px; font-weight: 700; margin: 0; }
+  .stage-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; flex: 1; }
+  .progress { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #e879f9); transition: width .3s ease; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 14px 0; }
+  @media (max-width: 600px) { .stat-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .stat-box { background: rgba(11,8,18,0.58); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+  .stat-val { font-size: 22px; font-weight: 800; color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .passage-box {
+    background: rgba(251, 246, 235, 0.06); border-left: 4px solid var(--gold);
+    border-radius: 10px; padding: 14px 16px; line-height: 1.65; font-size: 14.5px;
+    white-space: pre-line; margin-bottom: 14px;
+  }
+  .passage-src { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .q-text { font-size: 17px; line-height: 1.55; margin: 10px 0 16px; font-weight: 600; white-space: pre-line; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    text-align: left; width: 100%; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: rgba(11,8,18,0.62); color: var(--text);
+    cursor: pointer; font-size: 15px; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(49,37,80,0.8); }
+  .opt-key {
+    min-width: 26px; height: 26px; border-radius: 8px; background: rgba(245,196,81,0.16);
+    color: var(--gold); font-weight: 800; font-size: 13px; display: grid; place-items: center;
+  }
+  .opt.correct { border-color: var(--emerald); background: rgba(52,211,153,0.18); }
+  .opt.correct .opt-key { background: var(--emerald); color: #052e1e; }
+  .opt.wrong { border-color: var(--rose); background: rgba(251,113,133,0.18); }
+  .opt.wrong .opt-key { background: var(--rose); color: #fff; }
+
+  .exp-box { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13.8px; line-height: 1.55; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.35); }
+  .exp-box.wrong { background: rgba(251,113,133,0.12); border-color: rgba(251,113,133,0.35); }
+  .hint-box { margin-top: 10px; padding: 11px 13px; border-radius: 10px; background: rgba(245,196,81,0.11); border: 1px solid rgba(245,196,81,0.35); font-size: 13.5px; line-height: 1.5; }
+  .ans-box { margin-top: 10px; padding: 12px 14px; border-radius: 10px; white-space: pre-line; background: rgba(56,189,248,0.11); border: 1px solid rgba(56,189,248,0.35); font-size: 13.8px; line-height: 1.55; }
+
+  .tf-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    background: rgba(11,8,18,0.55); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  }
+  .tf-text { flex: 1 1 280px; font-size: 14.5px; line-height: 1.5; }
+  .tf-btns { display: flex; gap: 8px; }
+  .tf-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: #1e1633; color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+  .tf-btn.active-t { background: rgba(52,211,153,0.25); border-color: var(--emerald); color: #a7f3d0; }
+  .tf-btn.active-f { background: rgba(251,113,133,0.25); border-color: var(--rose); color: #fecdd3; }
+  .tf-exp { width: 100%; font-size: 13px; color: #e2e8f0; margin-top: 4px; padding-top: 6px; border-top: 1px dashed rgba(194,182,217,0.25); }
+
+  .boss-arena {
+    display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center;
+    padding: 14px; border-radius: 14px; margin-bottom: 14px;
+    background: linear-gradient(120deg, rgba(244,63,94,0.18), rgba(29,22,48,0.95));
+    border: 1px solid rgba(251,113,133,0.42);
+  }
+  @media (max-width: 520px) { .boss-arena { grid-template-columns: 1fr; text-align: center; } }
+  .boss-avatar { width: 96px; height: 96px; margin: 0 auto; border-radius: 20px; display: grid; place-items: center; font-size: 52px; background: radial-gradient(circle, rgba(245,196,81,0.25), rgba(11,8,18,0.9)); border: 2px solid rgba(245,196,81,0.45); }
+  .shake { animation: shake .32s linear; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  .hp-bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 6px 0; }
+  .hp-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f43f5e, #f5c451); transition: width .25s ease; }
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-btn.active { background: linear-gradient(135deg, #f5c451, #f59e0b); color: #1a1126; border: none; }
+  .counter-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #261d3e; border: 1px solid var(--gold); color: var(--text); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .toast.show { opacity: 1; }
+  .exam-sec-title { margin: 18px 0 10px; font-size: 16px; color: var(--gold); font-weight: 800; }
+  .checklist label { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--muted); cursor: pointer; margin: 4px 0; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btnHome">
+        <div class="brand-badge">✒</div>
+        <div>
+          <h1>INK &amp; QUILL 8</h1>
+          <small>Ôn tập Ngữ văn 8 Cuối HK1 · Đọc hiểu &amp; Viết</small>
+        </div>
+      </div>
+      <div class="hud">
+        <span class="pill timer hidden" id="stickyTimer">⏱ 90:00</span>
+        <span class="pill" id="hudStudent">Chưa đăng nhập</span>
+        <span class="pill">⭐ <strong id="hudXP">0</strong> XP</span>
+        <span class="pill">🔥 <strong id="hudCombo">0</strong></span>
+        <button class="btn btn-sm btn-ghost" id="btnSound">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LOGIN -->
+    <section id="viewLogin" class="card hero">
+      <div>
+        <div class="badge" style="margin-bottom:10px;">ĐỌC HIỂU 5,0Đ · VIẾT NGHỊ LUẬN 5,0Đ · 90 PHÚT</div>
+        <h2>Chinh phục <span class="grad-text">INK &amp; QUILL 8</span></h2>
+        <p>Đấu trường văn chương giúp học sinh lớp 8 nắm vững trọn bộ đề cương Ngữ văn: 5 văn bản nghị luận đọc hiểu (3 bài đề cương + 2 bài luyện thêm, tổng 25 câu tự luận), 18 câu trắc nghiệm Tiếng Việt – Hán Việt, 3 bộ Đúng/Sai, 3 đề Viết 600 chữ và 4 Boss văn học.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px;">
+          <span class="pill">🔀 Trộn câu &amp; đáp án mỗi lượt</span>
+          <span class="pill">✍️ Đếm câu &amp; số từ trực tiếp</span>
+          <span class="pill">⚔️ 4 Boss văn học</span>
+        </div>
+      </div>
+      <div class="login-box">
+        <h3 style="margin:0 0 12px; font-size:16px;">Nhập hồ sơ học sinh</h3>
+        <div class="field">
+          <label for="inpName">Họ và tên học sinh</label>
+          <input id="inpName" type="text" placeholder="Ví dụ: Trần Bảo Ngọc" maxlength="50" />
+        </div>
+        <div class="field">
+          <label for="inpClass">Lớp</label>
+          <input id="inpClass" type="text" placeholder="Ví dụ: 8A2" maxlength="16" />
+        </div>
+        <button class="btn btn-primary" id="btnEnter" style="width:100%;">✒️ Bước vào thư phòng</button>
+        <div class="err" id="loginErr"></div>
+      </div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="viewLobby" class="hidden">
+      <div class="mode-banner">
+        <div>
+          <strong style="font-size:16px;">Xin chào, <span id="greetName" class="grad-text"></span>!</strong>
+          <div style="font-size:13px; color:var(--muted);">Chọn chặng luyện tập, Đấu Boss văn học, Full khách quan hoặc Thi thử 90 phút.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnStartFull">📚 Full khách quan (21 câu)</button>
+          <button class="btn btn-rose" id="btnStartMock">⏱ Thi thử HK1 (90 phút)</button>
+          <button class="btn btn-ghost btn-sm" id="btnSwitchUser">Đổi HS</button>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val" id="stMcq">0/18</div><div class="stat-lbl">Câu TN đã giải đúng</div></div>
+        <div class="stat-box"><div class="stat-val" id="stRead">0/25</div><div class="stat-lbl">Câu Đọc hiểu đã nắm</div></div>
+        <div class="stat-box"><div class="stat-val" id="stWrite">0/3</div><div class="stat-lbl">Đề Viết đã luyện</div></div>
+        <div class="stat-box"><div class="stat-val" id="stBoss">0/4</div><div class="stat-lbl">Boss đã đánh bại</div></div>
+      </div>
+
+      <h3 style="margin:18px 0 10px; font-size:15px; color:var(--gold);">CÁC CHẶNG ÔN TẬP (MỞ KHOÁ 100%)</h3>
+      <div class="grid grid-3" id="stageGrid"></div>
+
+      <h3 style="margin:22px 0 10px; font-size:15px; color:#fda4af;">ĐẤU TRƯỜNG BOSS VĂN HỌC (4 BOSS)</h3>
+      <div class="grid grid-2" id="bossGrid"></div>
+    </section>
+
+    <!-- QUIZ / BOSS -->
+    <section id="viewQuiz" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnQuizBack">← Về sảnh chính</button>
+        <div id="quizModeBadge" class="badge">LUYỆN TẬP</div>
+      </div>
+      <div id="bossArena" class="boss-arena hidden">
+        <div class="boss-avatar" id="bossEmoji">📜</div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="bossName" style="font-size:17px;">Boss</strong>
+            <span id="playerHearts" style="font-size:16px; letter-spacing:2px;">❤️❤️❤️❤️</span>
+          </div>
+          <div style="font-size:12px; color:#fecdd3;" id="bossQuote"></div>
+          <div class="hp-bar"><span id="bossHpBar" style="width:100%;"></span></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+            <span id="bossHpText">HP: 100/100</span>
+            <span id="bossCritText">Sát thương ×1</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="q-meta">
+          <span class="badge" id="qCounter">Câu 1 / 18</span>
+          <span class="badge emerald" id="qTopic">Chủ đề</span>
+        </div>
+        <div class="progress" style="margin-bottom:12px;"><span id="qProgBar" style="width:0%;"></span></div>
+        <div class="q-text" id="qStem"></div>
+        <div id="qBody"></div>
+        <div id="qFeedback"></div>
+        <div class="nav-footer">
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button class="btn btn-primary" id="btnCheckTf" style="display:none;">Chấm bài Đúng/Sai</button>
+            <button class="btn btn-primary" id="btnNextQ" disabled>Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- READING PRACTICE -->
+    <section id="viewReading" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnReadBack">← Về sảnh chính</button>
+        <span class="badge">CHẶNG 3 · ĐỌC HIỂU TỰ LUẬN (5 VĂN BẢN × 5 CÂU)</span>
+      </div>
+      <div class="card">
+        <div class="tab-bar" id="readTabs"></div>
+        <div id="readContent"></div>
+      </div>
+    </section>
+
+    <!-- WRITING PRACTICE -->
+    <section id="viewWriting" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnWriteBack">← Về sảnh chính</button>
+        <span class="badge">CHẶNG 4 · VIẾT NGHỊ LUẬN (~600 CHỮ)</span>
+      </div>
+      <div class="card">
+        <div class="tab-bar" id="writeTabs"></div>
+        <div id="writeContent"></div>
+      </div>
+    </section>
+
+    <!-- MOCK EXAM -->
+    <section id="viewMock" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnMockBack">← Thoát bài thi</button>
+        <span class="badge rose">ĐỀ THI THỬ HK1 · 90 PHÚT · ĐỌC HIỂU 5,0Đ + VIẾT 5,0Đ</span>
+      </div>
+      <div class="card" id="mockContent"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="viewResult" class="hidden">
+      <div class="card" style="text-align:center; padding:28px;">
+        <div style="font-size:54px; margin-bottom:6px;" id="resEmoji">🏆</div>
+        <h2 style="margin:0 0 6px;" id="resTitle">Hoàn thành!</h2>
+        <p style="color:var(--muted); margin:0 0 18px;" id="resSub"></p>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val" id="resScore">0</div><div class="stat-lbl">Kết quả</div></div>
+          <div class="stat-box"><div class="stat-val" id="resPct">0%</div><div class="stat-lbl">Độ chính xác</div></div>
+          <div class="stat-box"><div class="stat-val" id="resXP">+0</div><div class="stat-lbl">XP nhận được</div></div>
+          <div class="stat-box"><div class="stat-val" id="resMaxCombo">0</div><div class="stat-lbl">Combo cao nhất</div></div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" id="btnResRetryWrong" style="display:none;">🔁 Luyện lại câu sai</button>
+          <button class="btn btn-rose" id="btnResReplay">Chơi lại (trộn mới)</button>
+          <button class="btn btn-ghost" id="btnResLobby">Về sảnh chính</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+
+<script>
+const DATA = {
+  "title": "INK & QUILL 8",
+  "subtitle": "Ôn tập Kiểm tra Cuối Kì I · Ngữ văn 8",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Bài tập 1 · Đố kị và sự tự tin",
+      "source": "George Matthew Adams, Không gì là không thể, Thu Hằng dịch, NXB Tổng hợp TP. Hồ Chí Minh, 2019, tr. 117",
+      "text": "(1) Đố kị nghĩa là bực tức, khó chịu trước những may mắn và thành công của người khác. Trong khi người thành công luôn nhìn thấy và học hỏi những đức tính tốt đẹp của người khác thì kẻ thất bại lại không làm được điều đó. Họ không muốn nhắc đến thành công của người khác, đồng thời luôn tìm cách chê bai, hạ thấp người khác. Họ để mặc cho lòng tị hiềm, thói ganh tỵ, cảm giác tự ti gặm nhấm tâm trí ngày qua ngày.\n\n(2) Đố kị không những khiến con người cảm thấy mệt mỏi mà còn hạn chế phát triển của mỗi người. Thói đố kị khiến chúng ta lãng phí thời gian và không thể tận dụng hết năng lực để đạt được điều mình mong muốn. Ganh tỵ với sự thành công của người khác sẽ khiến chúng ta đánh mất cơ hội thành công của chính mình. Đâu là điểm giống nhau giữa họ? Đó chính là sự tự tin. Và tôi cho rằng họ thành công là bởi vì họ tự tin.\n\n(3) Tạo hóa tạo ra con người trong sự khác biệt và bình đẳng. Bạn cần phải ý thức được rằng, bạn là duy nhất và không bao giờ có người nào hoàn toàn giống bạn, cả về diện mạo lẫn tính cách. Vì thế, thay vì ganh tỵ với thành công và may mắn của người khác, bạn hãy tập trung toàn bộ tâm trí vào những ước mơ, dự định, đồng thời cố gắng hoàn thành chúng một cách triệt để. Hãy tự hào về sự khác biệt của bản thân bạn và vui mừng trước sự may mắn, thành công của những người xung quanh. Niềm vui ấy sẽ chắp cánh cho hạnh phúc của bạn và sớm muộn gì, bạn cũng sẽ đạt được thành công như họ.",
+      "questions": [
+        {
+          "id": "p1_q1",
+          "pts": 0.5,
+          "label": "Câu 1",
+          "prompt": "Văn bản bàn về vấn đề gì?",
+          "hints": [
+            "Hãy đọc câu mở đầu đoạn (1) và câu khuyên nhủ ở đoạn (3) để tìm từ khoá trung tâm.",
+            "Tác giả đối lập một thói xấu kìm hãm con người với một thái độ sống tích cực nào?"
+          ],
+          "answer": "Văn bản bàn về tác hại của lòng đố kị (ganh tỵ) và khuyên mỗi người nên tự tin, tự hào về sự khác biệt của bản thân, biết vui mừng trước thành công của người khác.",
+          "rubric": [
+            {
+              "label": "Nêu được từ khoá lòng đố kị / ganh tỵ và tác hại",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "đố kị",
+                  "do ki",
+                  "ganh tỵ",
+                  "ganh tị",
+                  "ganh ty",
+                  "ganh ti"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được sự tự tin / vui mừng trước thành công người khác",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "tự tin",
+                  "tu tin",
+                  "vui mừng",
+                  "vui mung",
+                  "khác biệt",
+                  "khac biet",
+                  "thành công",
+                  "thanh cong"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p1_q2",
+          "pts": 1.0,
+          "label": "Câu 2",
+          "prompt": "Chỉ ra một bằng chứng khách quan và một ý kiến chủ quan của người viết được thể hiện trong đoạn văn: “Trong khi người thành công luôn nhìn thấy và học hỏi những đức tính tốt đẹp của người khác thì kẻ thất bại lại không làm được điều đó. Họ không muốn nhắc đến thành công của người khác, đồng thời luôn tìm cách chê bai, hạ thấp người khác. Họ để mặc cho lòng tị hiềm, thói ganh tỵ, cảm giác tự ti gặm nhấm tâm trí ngày qua ngày.”",
+          "hints": [
+            "Bằng chứng khách quan là biểu hiện thực tế có thể quan sát được trong hành vi.",
+            "Ý kiến chủ quan là cách người viết đánh giá, nhận xét hoặc khái quát tâm lí bên trong."
+          ],
+          "answer": "• Bằng chứng khách quan: biểu hiện thực tế như “không muốn nhắc đến thành công của người khác”, “luôn tìm cách chê bai, hạ thấp người khác”.\n• Ý kiến chủ quan: nhận xét, đánh giá của người viết rằng người thành công luôn học hỏi điều tốt đẹp, còn kẻ thất bại để mặc lòng tị hiềm, ganh tỵ, tự ti gặm nhấm tâm trí.",
+          "rubric": [
+            {
+              "label": "Chỉ đúng bằng chứng khách quan (hành vi chê bai/hạ thấp/không nhắc thành công)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "khách quan",
+                  "khach quan"
+                ],
+                [
+                  "chê bai",
+                  "che bai",
+                  "hạ thấp",
+                  "ha thap",
+                  "không muốn nhắc",
+                  "khong muon nhac"
+                ]
+              ]
+            },
+            {
+              "label": "Chỉ đúng ý kiến chủ quan (nhận xét/đánh giá về người thành công, kẻ thất bại, gặm nhấm tâm trí)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chủ quan",
+                  "chu quan"
+                ],
+                [
+                  "tị hiềm",
+                  "ti hiem",
+                  "gặm nhấm",
+                  "gam nham",
+                  "thất bại",
+                  "that bai",
+                  "đức tính",
+                  "duc tinh"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p1_q3",
+          "pts": 0.75,
+          "label": "Câu 3",
+          "prompt": "Giải thích nghĩa của từ Hán Việt “tự ti” trong câu: “Họ để mặc cho lòng tị hiềm, thói ganh tỵ, cảm giác tự ti gặm nhấm tâm trí ngày qua ngày.”",
+          "hints": [
+            "Tách hai yếu tố Hán Việt: “tự” nghĩa là gì và “ti” nghĩa là gì?",
+            "Kết hợp với ngữ cảnh “tị hiềm, ganh tỵ”, cảm giác này nói về cách nhìn nhận bản thân ra sao?"
+          ],
+          "answer": "“Tự ti” (tự: bản thân; ti: thấp kém) chỉ tâm lí tự đánh giá bản thân mình thấp kém, không bằng người khác, dẫn đến thiếu tự tin.",
+          "rubric": [
+            {
+              "label": "Giải thích được yếu tố tự (mình/bản thân) hoặc ti (thấp kém)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "bản thân",
+                  "ban than",
+                  "mình",
+                  "minh"
+                ],
+                [
+                  "thấp kém",
+                  "thap kem",
+                  "kém cỏi",
+                  "kem coi",
+                  "yếu kém",
+                  "yeu kem"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu nghĩa hoàn chỉnh: thiếu tự tin, đánh giá thấp bản thân",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "thiếu tự tin",
+                  "thieu tu tin",
+                  "không bằng",
+                  "khong bang",
+                  "đánh giá thấp",
+                  "danh gia thap",
+                  "tự đánh giá",
+                  "tu danh gia"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p1_q4",
+          "pts": 1.0,
+          "label": "Câu 4",
+          "prompt": "Em hiểu như thế nào về lời khuyên của tác giả: “Hãy tự hào về sự khác biệt của bản thân bạn và vui mừng trước sự may mắn, thành công của những người xung quanh”?",
+          "hints": [
+            "Lời khuyên gồm hai vế — mỗi vế hướng tới một đối tượng nào (bản thân và người khác)?",
+            "Nếu làm được cả hai điều này, tâm lí và mối quan hệ của ta sẽ thay đổi thế nào?"
+          ],
+          "answer": "Mỗi người đều là duy nhất nên cần trân trọng, phát huy thế mạnh riêng của mình thay vì so sánh đố kị; đồng thời biết chia sẻ, chúc mừng chân thành trước thành công của người khác để nuôi dưỡng niềm vui, động lực học hỏi và xây dựng mối quan hệ tốt đẹp.",
+          "rubric": [
+            {
+              "label": "Giải thích vế 1: trân trọng/phát huy giá trị, thế mạnh riêng",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "trân trọng",
+                  "tran trong",
+                  "phát huy",
+                  "phat huy",
+                  "thế mạnh",
+                  "the manh",
+                  "duy nhất",
+                  "duy nhat",
+                  "khác biệt",
+                  "khac biet",
+                  "giá trị riêng",
+                  "gia tri rieng"
+                ]
+              ]
+            },
+            {
+              "label": "Giải thích vế 2: chân thành chia vui, chúc mừng, học hỏi người khác",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chúc mừng",
+                  "chuc mung",
+                  "chia sẻ",
+                  "chia se",
+                  "vui mừng",
+                  "vui mung",
+                  "học hỏi",
+                  "hoc hoi",
+                  "động lực",
+                  "dong luc"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p1_q5",
+          "pts": 1.75,
+          "label": "Câu 5 (Đoạn văn 5–7 câu)",
+          "minSentences": 5,
+          "maxSentences": 7,
+          "prompt": "Từ nội dung văn bản, em rút ra bài học gì về cách ứng xử của bản thân khi chứng kiến người khác đạt được thành công mà mình chưa có? Trả lời bằng một đoạn văn (khoảng 5 đến 7 câu).",
+          "hints": [
+            "Xác định thái độ cần có đầu tiên khi thấy bạn giỏi hơn mình là gì?",
+            "Sau đó nêu ít nhất 2 hành động cụ thể em sẽ làm và kết bằng câu khẳng định ý nghĩa."
+          ],
+          "answer": "Đoạn văn gợi ý (5–7 câu): Khi chứng kiến người khác đạt được thành công mà mình chưa có, bài học lớn nhất em rút ra là giữ thái độ bình tĩnh và biết vui mừng thay vì đố kị. Lòng ganh tỵ chỉ khiến bản thân mệt mỏi, tự ti và lãng phí thời gian quý báu. Thay vì chê bai hay so sánh, em sẽ chân thành chúc mừng họ. Đồng thời, em sẽ quan sát, học hỏi phương pháp làm việc và những phẩm chất tốt đẹp từ người thành công. Em cũng nhắc mình tập trung vào mục tiêu và thế mạnh riêng của bản thân. Khi biết biến ngưỡng mộ thành động lực, sớm muộn em cũng sẽ gặt hái thành quả xứng đáng.",
+          "rubric": [
+            {
+              "label": "Đảm bảo hình thức đoạn văn khoảng 5–7 câu",
+              "pts": 0.3,
+              "sentenceCheck": true,
+              "groups": []
+            },
+            {
+              "label": "Bày tỏ thái độ không đố kị, biết vui mừng/chúc mừng",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "không đố kị",
+                  "khong do ki",
+                  "tránh đố kị",
+                  "chúc mừng",
+                  "chuc mung",
+                  "vui mừng",
+                  "vui mung"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu hành động học hỏi, nỗ lực và phát triển bản thân",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "học hỏi",
+                  "hoc hoi",
+                  "nỗ lực",
+                  "no luc",
+                  "cố gắng",
+                  "co gang",
+                  "mục tiêu",
+                  "muc tieu",
+                  "bản thân",
+                  "ban than"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Bài tập 2 · Nuôi dưỡng ước mơ của con",
+      "source": "Theo Văn Huyên, Khơi gợi điều trẻ muốn hướng tới, Báo Giáo dục và Thời đại, số 99, Thứ hai, 26/04/2021, tr. 13",
+      "text": "(1) Thay vì giúp con có một ước mơ thực sự, nhiều ông bố bà mẹ thường đưa trẻ đến những trung tâm bồi dưỡng tài năng để tham gia hết khóa học này đến chương trình khác. Bởi, phụ huynh cho rằng những chương trình đó rất bổ ích và có giá trị với con.\n\n(2) [...] Ai trong chúng ta cũng có một ước mơ cho riêng mình, trẻ em cũng vậy. Song khác với người lớn, trẻ sẽ có nhiều ước mơ bồng do trí tưởng tượng phong phú. Khi đó nhiệm vụ của cha mẹ là nuôi dưỡng ước mơ của con một cách hợp lí, giúp chúng định hướng tương lai.\n\n(3) Trẻ em thường xuyên có ước mơ mỗi khi ngưỡng mộ ai đó. Khi được bác sĩ chữa khỏi bệnh, trẻ mong ước lớn lên làm bác sĩ, khi xem tivi và chứng kiến những diễn viên xinh đẹp hoặc xem những bộ phim siêu nhân thì ước mơ của trẻ lại khác. Chắc hẳn, đây là câu chuyện xảy ra trong nhiều gia đình. Thường, trẻ nhỏ với suy nghĩ ngây thơ, có thể con sẽ thốt ra những câu nói khiến cha mẹ hoang mang. Khi đó không ít phụ huynh áp đặt suy nghĩ và mong muốn của mình lên con. Họ ép con thích những điều cha mẹ muốn. Song, đó không phải là niềm yêu thích của trẻ. Theo các chuyên gia, đó là một trong những suy nghĩ sai lầm mà cha mẹ nên bỏ trong quá trình định hướng ước mơ cho trẻ. Theo chuyên gia Trần Quốc Phúc, cha mẹ hãy cho con một ước mơ và đừng bao giờ “tiêu diệt” giấc mơ đó. “Cha mẹ hãy hỏi con thích gì và tin con sẽ làm được điều đó. Cha mẹ hãy dẫn con tới nơi có những người thành công, để con tiếp cận, nhìn những căn nhà đẹp, những chiếc xe đẹp. Đồng thời để con chứng kiến cuộc sống của những trẻ em nghèo”, chuyên gia cho biết.",
+      "questions": [
+        {
+          "id": "p2_q1",
+          "pts": 0.5,
+          "label": "Câu 1",
+          "prompt": "Văn bản bàn về vấn đề gì?",
+          "hints": [
+            "Nhìn vào câu kết của đoạn (2) và lời khuyên của chuyên gia ở đoạn (3).",
+            "Mối quan hệ trung tâm trong bài viết là giữa ai với ai?"
+          ],
+          "answer": "Văn bản bàn về vai trò của cha mẹ trong việc nuôi dưỡng, lắng nghe và định hướng ước mơ cho con trẻ một cách đúng đắn, thay vì áp đặt.",
+          "rubric": [
+            {
+              "label": "Nêu được nhân vật/đối tượng: cha mẹ / phụ huynh và con trẻ",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "cha mẹ",
+                  "cha me",
+                  "phụ huynh",
+                  "phu huynh"
+                ],
+                [
+                  "con",
+                  "trẻ",
+                  "tre"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được vấn đề: nuôi dưỡng, định hướng ước mơ đúng cách",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "ước mơ",
+                  "uoc mo"
+                ],
+                [
+                  "nuôi dưỡng",
+                  "nuoi duong",
+                  "định hướng",
+                  "dinh huong",
+                  "áp đặt",
+                  "ap dat"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2_q2",
+          "pts": 1.0,
+          "label": "Câu 2",
+          "prompt": "Chỉ ra một bằng chứng khách quan và một ý kiến chủ quan của người viết được thể hiện trong đoạn văn từ “Thường, trẻ nhỏ với suy nghĩ ngây thơ...” đến “...chuyên gia cho biết.”",
+          "hints": [
+            "Trong đoạn có trích dẫn lời chuyên gia hoặc hành động có thật của phụ huynh.",
+            "Ý kiến chủ quan thường nằm ở các câu nhận xét sai lầm/đúng đắn hay cụm “Chắc hẳn...”, “đó là một trong những suy nghĩ sai lầm...”."
+          ],
+          "answer": "• Bằng chứng khách quan: lời khuyên được trích dẫn trực tiếp của chuyên gia Trần Quốc Phúc (hoặc thực tế nhiều phụ huynh ép con thích điều cha mẹ muốn).\n• Ý kiến chủ quan: nhận định “đó là một trong những suy nghĩ sai lầm mà cha mẹ nên bỏ trong quá trình định hướng ước mơ cho trẻ” (hoặc đánh giá suy nghĩ trẻ nhỏ là ngây thơ).",
+          "rubric": [
+            {
+              "label": "Chỉ đúng bằng chứng khách quan (trích dẫn chuyên gia Trần Quốc Phúc / thực tế phụ huynh)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "khách quan",
+                  "khach quan"
+                ],
+                [
+                  "trần quốc phúc",
+                  "tran quoc phuc",
+                  "chuyên gia",
+                  "chuyen gia",
+                  "ép con",
+                  "ep con",
+                  "áp đặt",
+                  "ap dat"
+                ]
+              ]
+            },
+            {
+              "label": "Chỉ đúng ý kiến chủ quan (nhận xét suy nghĩ sai lầm / ngây thơ)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chủ quan",
+                  "chu quan"
+                ],
+                [
+                  "sai lầm",
+                  "sai lam",
+                  "ngây thơ",
+                  "ngay tho",
+                  "nên bỏ",
+                  "nen bo"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2_q3",
+          "pts": 0.75,
+          "label": "Câu 3",
+          "prompt": "Giải thích nghĩa của từ Hán Việt “định hướng” trong câu: “Khi đó nhiệm vụ của cha mẹ là nuôi dưỡng ước mơ của con một cách hợp lí, giúp chúng định hướng tương lai.”",
+          "hints": [
+            "“Định” nghĩa là xác định, cố định; “hướng” nghĩa là phương hướng, chiều hướng.",
+            "Đặt vào cụm “định hướng tương lai”, từ này diễn tả việc giúp trẻ nhìn ra điều gì?"
+          ],
+          "answer": "“Định hướng” (định: xác định; hướng: phương hướng) là chỉ ra, xác định rõ phương hướng, con đường và mục tiêu đúng đắn để phấn đấu cho tương lai.",
+          "rubric": [
+            {
+              "label": "Giải thích yếu tố định (xác định) và hướng (phương hướng)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "xác định",
+                  "xac dinh"
+                ],
+                [
+                  "phương hướng",
+                  "phuong huong",
+                  "hướng đi",
+                  "huong di"
+                ]
+              ]
+            },
+            {
+              "label": "Diễn đạt rõ nghĩa theo ngữ cảnh tương lai/mục tiêu",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "mục tiêu",
+                  "muc tieu",
+                  "tương lai",
+                  "tuong lai",
+                  "con đường",
+                  "con duong",
+                  "phấn đấu",
+                  "phan dau"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2_q4",
+          "pts": 1.0,
+          "label": "Câu 4",
+          "prompt": "Em hiểu như thế nào về ý kiến: “Cha mẹ hãy cho con một ước mơ và đừng bao giờ ‘tiêu diệt’ giấc mơ đó”?",
+          "hints": [
+            "Vì sao tác giả đặt từ “tiêu diệt” trong ngoặc kép?",
+            "Hãy nghĩ đến cách người lớn vô tình dập tắt đam mê của trẻ bằng lời nói hay sự ép buộc."
+          ],
+          "answer": "Cha mẹ cần khơi gợi, khích lệ và tạo điều kiện để con có ước mơ riêng; tuyệt đối không nên chê bai, cấm đoán, phủ nhận hay áp đặt mong muốn cá nhân khiến con mất tự tin và từ bỏ đam mê của mình.",
+          "rubric": [
+            {
+              "label": "Nêu vế khích lệ/nuôi dưỡng ước mơ riêng cho con",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "khích lệ",
+                  "khich le",
+                  "khơi gợi",
+                  "khoi goi",
+                  "nuôi dưỡng",
+                  "nuoi duong",
+                  "ủng hộ",
+                  "ung ho",
+                  "tạo điều kiện",
+                  "tao dieu kien"
+                ]
+              ]
+            },
+            {
+              "label": "Giải thích “tiêu diệt”: không chê bai, cấm đoán, áp đặt làm con từ bỏ",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chê bai",
+                  "che bai",
+                  "cấm đoán",
+                  "cam doan",
+                  "áp đặt",
+                  "ap dat",
+                  "dập tắt",
+                  "dap tat",
+                  "từ bỏ",
+                  "tu bo",
+                  "phủ nhận",
+                  "phu nhan"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2_q5",
+          "pts": 1.75,
+          "label": "Câu 5 (Đoạn văn 5–7 câu)",
+          "minSentences": 5,
+          "maxSentences": 7,
+          "prompt": "Từ nội dung văn bản, em rút ra bài học gì về cách ứng xử của bản thân khi cha mẹ có những mong muốn chưa phù hợp với ước mơ của mình? Trả lời bằng một đoạn văn (khoảng 5 đến 7 câu).",
+          "hints": [
+            "Khi không đồng quan điểm với cha mẹ, phản ứng nóng nảy hay im lặng có giúp giải quyết vấn đề không?",
+            "Em nên bày tỏ cảm xúc, lắng nghe và chứng minh ước mơ của mình bằng hành động gì?"
+          ],
+          "answer": "Đoạn văn gợi ý (5–7 câu): Khi mong muốn của cha mẹ chưa phù hợp với ước mơ của mình, em rút ra bài học phải bình tĩnh lắng nghe và trao đổi chân thành. Cha mẹ thường xuất phát từ tình thương và mong con có tương lai ổn định nên em cần tôn trọng ý kiến của họ. Thay vì cáu gắt hay chống đối, em sẽ nhẹ nhàng trình bày suy nghĩ, sở thích và lí do em chọn ước mơ đó. Đồng thời, em sẽ lập kế hoạch học tập cụ thể và nỗ lực chứng minh năng lực của mình. Sự kiên trì và kết quả thực tế sẽ giúp cha mẹ yên tâm, tin tưởng hơn. Nhờ vậy, gia đình có thể thấu hiểu và đồng hành cùng em trên con đường đã chọn.",
+          "rubric": [
+            {
+              "label": "Đảm bảo hình thức đoạn văn khoảng 5–7 câu",
+              "pts": 0.3,
+              "sentenceCheck": true,
+              "groups": []
+            },
+            {
+              "label": "Biết bình tĩnh lắng nghe, tôn trọng và chia sẻ chân thành với cha mẹ",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "lắng nghe",
+                  "lang nghe",
+                  "tôn trọng",
+                  "ton trong",
+                  "trao đổi",
+                  "trao doi",
+                  "chia sẻ",
+                  "chia se",
+                  "bình tĩnh",
+                  "binh tinh"
+                ]
+              ]
+            },
+            {
+              "label": "Chứng minh ước mơ bằng kế hoạch học tập/hành động cụ thể",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "chứng minh",
+                  "chung minh",
+                  "kế hoạch",
+                  "ke hoach",
+                  "học tập",
+                  "hoc tap",
+                  "nỗ lực",
+                  "no luc",
+                  "cố gắng",
+                  "co gang",
+                  "kiên trì",
+                  "kien tri"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Bài tập 3 · Ước mơ và hành động",
+      "source": "Thu Quỳnh và Hạnh Nguyên dịch, Quà tặng cuộc sống, NXB Tổng hợp TP. Hồ Chí Minh, 2016, tr. 56–57",
+      "text": "(1) Mỗi người đều có một ước mơ riêng cho mình. Có những ước mơ nhỏ nhoi như của cô bé bán diêm trong truyện cổ An-đéc-xen: một mái nhà trong đêm đông giá buốt. Cũng có những ước mơ lớn lao làm thay đổi cả thế giới như của tỷ phú Bill Gates. Mơ ước khiến chúng ta trở nên năng động một cách sáng tạo. Nhưng chỉ mơ thôi thì chưa đủ. Ước mơ chỉ trở thành hiện thực khi đi kèm với hành động và nỗ lực thực hiện ước mơ... Tất cả chúng ta đều phải hành động nhằm biến ước mơ của mình thành hiện thực.\n\n(2) [...] Ngày bạn thôi mơ mộng là ngày cuộc đời bạn mất hết ý nghĩa. Những người biết ước mơ là những người đang sống cuộc sống của các thiên thần. Ngay cả khi giấc mơ của bạn không bao giờ trọn vẹn, bạn cũng sẽ không phải hối tiếc vì nó. Như Đôn Ki-hô-tê đã nói: “Việc mơ những giấc mơ diệu kì là điều tốt nhất một người có thể làm”.\n\n(3) Tôi vẫn tin vào những câu chuyện cổ tích – nơi mà lòng kiên nhẫn, ý chí bền bỉ sẽ được đền đáp. Hãy tự tin tiến bước trên con đường mơ ước của bạn.",
+      "questions": [
+        {
+          "id": "p3_q1",
+          "pts": 0.5,
+          "label": "Câu 1",
+          "prompt": "Văn bản thuyết phục người đọc về vấn đề gì?",
+          "hints": [
+            "Đọc kỹ hai câu cuối đoạn (1) và câu cuối đoạn (3).",
+            "Tác giả kết hợp hai vế: có ước mơ và phải làm gì với ước mơ đó?"
+          ],
+          "answer": "Văn bản thuyết phục người đọc về giá trị, ý nghĩa của ước mơ và khẳng định mỗi người cần tự tin, kiên trì hành động để biến ước mơ thành hiện thực.",
+          "rubric": [
+            {
+              "label": "Nêu được vai trò/ý nghĩa của ước mơ",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "ước mơ",
+                  "uoc mo",
+                  "mơ ước",
+                  "mo uoc"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được yêu cầu hành động, nỗ lực, kiên trì thực hiện",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "hành động",
+                  "hanh dong",
+                  "nỗ lực",
+                  "no luc",
+                  "hiện thực",
+                  "hien thuc",
+                  "kiên nhẫn",
+                  "kien nhan",
+                  "tự tin",
+                  "tu tin"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3_q2",
+          "pts": 1.0,
+          "label": "Câu 2",
+          "prompt": "Chỉ ra một bằng chứng khách quan và một ý kiến chủ quan của người viết được thể hiện trong đoạn văn từ “Có những ước mơ nhỏ nhoi...” đến “...biến ước mơ của mình thành hiện thực.”",
+          "hints": [
+            "Có những dẫn chứng nhân vật văn học và nhân vật có thật nổi tiếng nào trong đoạn?",
+            "Câu nào nêu quan điểm, nhận định khẳng định của người viết về việc mơ ước và hành động?"
+          ],
+          "answer": "• Bằng chứng khách quan: dẫn chứng về cô bé bán diêm trong truyện cổ An-đéc-xen và tỷ phú Bill Gates.\n• Ý kiến chủ quan: “Mơ ước khiến chúng ta trở nên năng động một cách sáng tạo. Nhưng chỉ mơ thôi thì chưa đủ. Ước mơ chỉ trở thành hiện thực khi đi kèm với hành động và nỗ lực thực hiện ước mơ...”.",
+          "rubric": [
+            {
+              "label": "Chỉ đúng bằng chứng khách quan (cô bé bán diêm / Bill Gates)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "khách quan",
+                  "khach quan"
+                ],
+                [
+                  "cô bé bán diêm",
+                  "co be ban diem",
+                  "an-đéc-xen",
+                  "bill gates"
+                ]
+              ]
+            },
+            {
+              "label": "Chỉ đúng ý kiến chủ quan (nhận định sáng tạo / chỉ mơ thôi chưa đủ / phải hành động)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chủ quan",
+                  "chu quan"
+                ],
+                [
+                  "chưa đủ",
+                  "chua du",
+                  "năng động",
+                  "nang dong",
+                  "sáng tạo",
+                  "sang tao",
+                  "hành động",
+                  "hanh dong"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3_q3",
+          "pts": 0.75,
+          "label": "Câu 3",
+          "prompt": "Giải thích nghĩa của từ Hán Việt “sáng tạo” trong câu: “Mơ ước khiến chúng ta trở nên năng động một cách sáng tạo.”",
+          "hints": [
+            "“Sáng” nghĩa là mở đầu, khởi tạo; “tạo” nghĩa là làm ra.",
+            "Đặt trong câu văn, hành động mang tính “sáng tạo” tạo ra điều gì mới mẻ?"
+          ],
+          "answer": "“Sáng tạo” (sáng: khởi đầu, tạo nên; tạo: làm ra) là tìm tòi, nghĩ ra và tạo nên những giá trị, cách làm hoặc sản phẩm mới mẻ, độc đáo mà trước đó chưa có.",
+          "rubric": [
+            {
+              "label": "Nêu được nghĩa tạo ra / làm ra cái mới",
+              "pts": 0.6,
+              "groups": [
+                [
+                  "mới",
+                  "moi",
+                  "chưa có",
+                  "chua co"
+                ],
+                [
+                  "tạo ra",
+                  "tao ra",
+                  "làm ra",
+                  "lam ra",
+                  "nghĩ ra",
+                  "nghi ra",
+                  "tìm ra",
+                  "tim ra"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được sắc thái độc đáo / giá trị mới",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "độc đáo",
+                  "doc dao",
+                  "giá trị",
+                  "gia tri",
+                  "khởi đầu",
+                  "khoi dau",
+                  "sản phẩm",
+                  "san pham",
+                  "ý tưởng",
+                  "y tuong"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3_q4",
+          "pts": 1.0,
+          "label": "Câu 4",
+          "prompt": "“Ước mơ chỉ trở thành hiện thực khi đi kèm với hành động và nỗ lực thực hiện ước mơ”. Em có đồng tình với ý kiến trên không? Vì sao?",
+          "hints": [
+            "Hãy nêu rõ lập trường (Đồng tình / Không đồng tình) ngay câu đầu.",
+            "Dùng ít nhất 2 lí do để chứng minh vì sao mơ ước tách rời hành động chỉ là viển vông."
+          ],
+          "answer": "Em hoàn toàn đồng tình với ý kiến trên. Vì ước mơ mới chỉ là định hướng trong suy nghĩ; nếu không bắt tay vào hành động và kiên trì nỗ lực thì mục tiêu mãi chỉ là ảo tưởng, viển vông. Hành động thực tế giúp con người tích lũy kinh nghiệm, rèn luyện năng lực và từng bước vượt qua khó khăn để chạm tới thành công.",
+          "rubric": [
+            {
+              "label": "Nêu rõ lập trường đồng tình",
+              "pts": 0.3,
+              "groups": [
+                [
+                  "đồng tình",
+                  "dong tinh",
+                  "đồng ý",
+                  "dong y",
+                  "tán thành",
+                  "tan thanh"
+                ]
+              ]
+            },
+            {
+              "label": "Giải thích lí do vì sao mơ không hành động là chưa đủ / viển vông",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "ảo tưởng",
+                  "ao tuong",
+                  "viển vông",
+                  "vien vong",
+                  "suy nghĩ",
+                  "suy nghi",
+                  "không thể",
+                  "khong the",
+                  "thực tế",
+                  "thuc te"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu vai trò của hành động/nỗ lực (tích luỹ kinh nghiệm, vượt khó)",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "kinh nghiệm",
+                  "kinh nghiem",
+                  "năng lực",
+                  "nang luc",
+                  "khó khăn",
+                  "kho khan",
+                  "thành công",
+                  "thanh cong",
+                  "kiên trì",
+                  "kien tri"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p3_q5",
+          "pts": 1.75,
+          "label": "Câu 5 (Đoạn văn 5–7 câu)",
+          "minSentences": 5,
+          "maxSentences": 7,
+          "prompt": "Từ nội dung văn bản, em rút ra bài học gì cho bản thân để biến ước mơ thành hiện thực? Trả lời bằng một đoạn văn (khoảng 5 đến 7 câu).",
+          "hints": [
+            "Một mục tiêu lớn cần chia nhỏ thế nào để dễ thực hiện ngay hôm nay?",
+            "Đừng quên nhắc tới tinh thần kiên trì khi gặp trở ngại."
+          ],
+          "answer": "Đoạn văn gợi ý (5–7 câu): Từ văn bản, em rút ra bài học rằng muốn biến ước mơ thành hiện thực thì không thể chỉ mơ mộng mà phải bắt đầu hành động ngay từ hôm nay. Trước hết, em cần xác định rõ ước mơ phù hợp với sở thích và năng lực của bản thân. Sau đó, em sẽ chia nhỏ mục tiêu thành những kế hoạch học tập và rèn luyện cụ thể theo từng ngày. Khi gặp khó khăn hay thất bại, em sẽ giữ lòng kiên nhẫn và ý chí bền bỉ thay vì nản chí bỏ cuộc. Em cũng luôn tự tin học hỏi thêm kiến thức từ thầy cô, bạn bè và sách vở. Tin rằng chỉ cần kiên trì từng bước nhỏ, em sẽ tiến gần hơn tới ước mơ của mình.",
+          "rubric": [
+            {
+              "label": "Đảm bảo hình thức đoạn văn khoảng 5–7 câu",
+              "pts": 0.3,
+              "sentenceCheck": true,
+              "groups": []
+            },
+            {
+              "label": "Nêu được việc xác định mục tiêu và lập kế hoạch hành động cụ thể",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "mục tiêu",
+                  "muc tieu",
+                  "kế hoạch",
+                  "ke hoach",
+                  "hành động",
+                  "hanh dong",
+                  "học tập",
+                  "hoc tap",
+                  "rèn luyện",
+                  "ren luyen"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu tinh thần kiên trì, bền bỉ, không bỏ cuộc khi gặp khó khăn",
+              "pts": 0.35,
+              "groups": [
+                [
+                  "kiên trì",
+                  "kien tri",
+                  "bền bỉ",
+                  "ben bi",
+                  "kiên nhẫn",
+                  "kien nhan",
+                  "khó khăn",
+                  "kho khan",
+                  "bỏ cuộc",
+                  "bo cuoc",
+                  "nản chí",
+                  "nan chi"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Luyện thêm 1 · Giá trị của lòng nhân ái",
+      "source": "Văn bản luyện tập bổ sung ngoài đề cương",
+      "text": "(1) Trong cuộc sống hiện đại đầy bận rộn, nhiều người vô tình trở nên khép kín và chỉ quan tâm đến lợi ích cá nhân. Tuy nhiên, xã hội chỉ thực sự bền vững và ấm áp khi con người biết sống với lòng nhân ái. Một lời hỏi thăm kịp thời, một hành động sẻ chia nhỏ bé cũng có thể nâng đỡ tinh thần người đang gặp khó khăn.\n\n(2) Thực tế quanh ta không thiếu những tấm gương đẹp: nhiều nhóm tình nguyện viên trẻ đều đặn phát cơm miễn phí trước cổng bệnh viện, nhiều học sinh quyên góp sách vở, áo ấm gửi đến các bạn vùng cao sau mỗi trận bão lũ. Theo tôi, chính những nghĩa cử giản dị ấy đã kết nối con người lại gần nhau hơn và làm cuộc đời trở nên đáng sống hơn rất nhiều.\n\n(3) Lòng nhân ái không đòi hỏi bạn phải giàu có hay nổi tiếng mới có thể trao đi. Chỉ cần bắt đầu từ sự lắng nghe chân thành, tôn trọng người xung quanh và sẵn sàng giúp đỡ khi có thể. Khi bạn gieo đi một hạt giống tử tế, niềm vui và sự bình an sẽ nảy mầm ngay trong chính tâm hồn bạn.",
+      "questions": [
+        {
+          "id": "p4_q1",
+          "pts": 0.5,
+          "label": "Câu 1",
+          "prompt": "Văn bản bàn về vấn đề gì?",
+          "hints": [
+            "Tìm cụm từ xuất hiện xuyên suốt ở cả 3 đoạn văn."
+          ],
+          "answer": "Văn bản bàn về giá trị, ý nghĩa của lòng nhân ái (sự tử tế, sẻ chia) trong cuộc sống và kêu gọi mỗi người trao đi yêu thương từ những việc làm giản dị.",
+          "rubric": [
+            {
+              "label": "Nêu được từ khoá lòng nhân ái / sự tử tế / sẻ chia",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "nhân ái",
+                  "nhan ai",
+                  "tử tế",
+                  "tu te",
+                  "sẻ chia",
+                  "se chia"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được giá trị/ý nghĩa trong cuộc sống",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "giá trị",
+                  "gia tri",
+                  "ý nghĩa",
+                  "y nghia",
+                  "cuộc sống",
+                  "cuoc song",
+                  "cộng đồng",
+                  "cong dong",
+                  "kết nối",
+                  "ket noi"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4_q2",
+          "pts": 1.0,
+          "label": "Câu 2",
+          "prompt": "Chỉ ra một bằng chứng khách quan và một ý kiến chủ quan của người viết được thể hiện trong đoạn văn (2).",
+          "hints": [
+            "Bằng chứng khách quan là việc làm thực tế có thể kiểm chứng quanh ta.",
+            "Ý kiến chủ quan thường bắt đầu bằng cụm từ thể hiện quan điểm cá nhân."
+          ],
+          "answer": "• Bằng chứng khách quan: hình ảnh các nhóm tình nguyện viên trẻ phát cơm miễn phí trước cổng bệnh viện; học sinh quyên góp sách vở, áo ấm gửi bạn vùng cao sau bão lũ.\n• Ý kiến chủ quan: “Theo tôi, chính những nghĩa cử giản dị ấy đã kết nối con người lại gần nhau hơn và làm cuộc đời trở nên đáng sống hơn rất nhiều.”",
+          "rubric": [
+            {
+              "label": "Chỉ đúng bằng chứng khách quan (phát cơm / quyên góp sách vở áo ấm)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "khách quan",
+                  "khach quan"
+                ],
+                [
+                  "phát cơm",
+                  "phat com",
+                  "tình nguyện",
+                  "tinh nguyen",
+                  "quyên góp",
+                  "quyen gop",
+                  "bệnh viện",
+                  "benh vien",
+                  "vùng cao",
+                  "vung cao"
+                ]
+              ]
+            },
+            {
+              "label": "Chỉ đúng ý kiến chủ quan (Theo tôi, kết nối con người, đáng sống)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chủ quan",
+                  "chu quan"
+                ],
+                [
+                  "theo tôi",
+                  "theo toi",
+                  "đáng sống",
+                  "dang song",
+                  "kết nối",
+                  "ket noi",
+                  "giản dị",
+                  "gian di"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4_q3",
+          "pts": 0.75,
+          "label": "Câu 3",
+          "prompt": "Giải thích nghĩa của từ Hán Việt “nhân ái” trong câu: “Tuy nhiên, xã hội chỉ thực sự bền vững và ấm áp khi con người biết sống với lòng nhân ái.”",
+          "hints": [
+            "“Nhân” là người (hoặc lòng thương người), “ái” là yêu thương."
+          ],
+          "answer": "“Nhân ái” (nhân: người, tình người; ái: yêu thương) là lòng yêu thương, quý trọng và sẵn sàng giúp đỡ, che chở giữa con người với con người.",
+          "rubric": [
+            {
+              "label": "Giải thích được nghĩa yêu thương con người",
+              "pts": 0.6,
+              "groups": [
+                [
+                  "yêu thương",
+                  "yeu thuong",
+                  "tình người",
+                  "tinh nguoi",
+                  "thương người",
+                  "thuong nguoi"
+                ]
+              ]
+            },
+            {
+              "label": "Mở rộng ý sẵn sàng sẻ chia/giúp đỡ/quý trọng",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "giúp đỡ",
+                  "giup do",
+                  "sẻ chia",
+                  "se chia",
+                  "che chở",
+                  "che cho",
+                  "quý trọng",
+                  "quy trong",
+                  "đồng cảm",
+                  "dong cam"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4_q4",
+          "pts": 1.0,
+          "label": "Câu 4",
+          "prompt": "Em hiểu như thế nào về câu văn: “Khi bạn gieo đi một hạt giống tử tế, niềm vui và sự bình an sẽ nảy mầm ngay trong chính tâm hồn bạn”?",
+          "hints": [
+            "Hình ảnh ẩn dụ “gieo hạt giống” và “nảy mầm” cho thấy khi giúp người khác, chính ta nhận lại điều gì?"
+          ],
+          "answer": "Câu văn khẳng định lòng tốt có sức lan tỏa hai chiều: khi ta chân thành giúp đỡ và đối xử tử tế với người khác, không chỉ người nhận thấy ấm áp mà chính bản thân ta cũng cảm nhận được hạnh phúc, niềm vui và sự thanh thản trong tâm hồn.",
+          "rubric": [
+            {
+              "label": "Hiểu được việc làm tử tế mang lại niềm vui/hạnh phúc cho cả người cho",
+              "pts": 0.6,
+              "groups": [
+                [
+                  "hạnh phúc",
+                  "hanh phuc",
+                  "niềm vui",
+                  "niem vui",
+                  "bình an",
+                  "binh an",
+                  "thanh thản",
+                  "thanh than",
+                  "người cho",
+                  "nguoi cho"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được sự lan toả / ý nghĩa hai chiều của lòng tốt",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "lan tỏa",
+                  "lan toa",
+                  "tâm hồn",
+                  "tam hon",
+                  "chính mình",
+                  "chinh minh",
+                  "tử tế",
+                  "tu te",
+                  "sống tốt",
+                  "song tot"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p4_q5",
+          "pts": 1.75,
+          "label": "Câu 5 (Đoạn văn 5–7 câu)",
+          "minSentences": 5,
+          "maxSentences": 7,
+          "prompt": "Từ nội dung văn bản, em rút ra bài học gì về cách đối xử với những người xung quanh trong đời sống hằng ngày? Trả lời bằng một đoạn văn (khoảng 5 đến 7 câu).",
+          "hints": [
+            "Bắt đầu từ những việc nhỏ trong lớp học, gia đình và khu phố.",
+            "Đừng quên câu kết khẳng định giá trị của sự tử tế."
+          ],
+          "answer": "Đoạn văn gợi ý (5–7 câu): Từ văn bản, em rút ra bài học rằng lòng nhân ái phải được thể hiện bằng những hành động nhỏ bé ngay trong đời sống hằng ngày. Ở trường, em sẽ biết lắng nghe, tôn trọng bạn bè và sẵn sàng giúp đỡ bạn gặp khó khăn trong học tập. Ở nhà, em cần quan tâm, chia sẻ việc nhà để ông bà, cha mẹ bớt vất vả. Khi gặp người yếu thế hay hoàn cảnh hoạn nạn, em sẽ giữ thái độ cảm thông và đóng góp trong khả năng của mình. Lòng tốt không cần phô trương mà cần xuất phát từ sự chân thành. Sống nhân ái giúp mọi người gần nhau hơn và làm cho chính em thêm vui vẻ, trưởng thành.",
+          "rubric": [
+            {
+              "label": "Đảm bảo hình thức đoạn văn khoảng 5–7 câu",
+              "pts": 0.3,
+              "sentenceCheck": true,
+              "groups": []
+            },
+            {
+              "label": "Nêu hành động tử tế cụ thể (lắng nghe, giúp đỡ, sẻ chia)",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "giúp đỡ",
+                  "giup do",
+                  "sẻ chia",
+                  "se chia",
+                  "lắng nghe",
+                  "lang nghe",
+                  "tôn trọng",
+                  "ton trong",
+                  "quan tâm",
+                  "quan tam"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu ý nghĩa sống nhân ái/chân thành với mọi người",
+              "pts": 0.3,
+              "groups": [
+                [
+                  "nhân ái",
+                  "nhan ai",
+                  "chân thành",
+                  "chan thanh",
+                  "bạn bè",
+                  "ban be",
+                  "gia đình",
+                  "gia dinh",
+                  "yêu thương",
+                  "yeu thuong"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Luyện thêm 2 · Sức mạnh của thói quen đọc sách",
+      "source": "Văn bản luyện tập bổ sung ngoài đề cương",
+      "text": "(1) Ngày nay, với một chiếc điện thoại thông minh, học sinh có thể lướt hàng trăm video ngắn chỉ trong chưa đầy nửa giờ. Tuy nhiên, sự giải trí nhanh ấy dễ khiến khả năng tập trung suy giảm và làm thói quen đọc sách dần bị lãng quên. Trong khi đó, sách vẫn là kho tàng tri thức bền vững nhất mà nhân loại tích lũy qua hàng nghìn năm.\n\n(2) Đọc sách không chỉ giúp chúng ta mở rộng vốn từ, nâng cao khả năng diễn đạt mà còn rèn luyện tư duy phản biện sâu sắc. Mỗi trang sách mở ra một chân trời mới, cho phép ta đối thoại với những trí tuệ lớn ở nhiều thời đại và vùng đất khác nhau. Tôi tin rằng một người duy trì thói quen đọc 20 phút mỗi ngày sẽ trưởng thành vượt trội so với người chỉ tiếp nhận thông tin rời rạc trên mạng.\n\n(3) Đọc sách không bao giờ là muộn. Hãy bắt đầu bằng một cuốn sách bạn thực sự yêu thích, đọc chậm rãi, ghi lại những điều tâm đắc và áp dụng vào cuộc sống. Chính những trang sách ấy sẽ lặng lẽ nuôi dưỡng chiều sâu tâm hồn và chắp cánh cho tương lai của bạn.",
+      "questions": [
+        {
+          "id": "p5_q1",
+          "pts": 0.5,
+          "label": "Câu 1",
+          "prompt": "Văn bản thuyết phục người đọc về vấn đề gì?",
+          "hints": [
+            "Nhìn vào sự đối lập giữa video ngắn và sách ở đoạn (1) và lời khuyên ở đoạn (3)."
+          ],
+          "answer": "Văn bản thuyết phục người đọc về vai trò, giá trị của việc đọc sách và khuyên mỗi người nên xây dựng, duy trì thói quen đọc sách mỗi ngày.",
+          "rubric": [
+            {
+              "label": "Nêu được chủ đề đọc sách / thói quen đọc sách",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "đọc sách",
+                  "doc sach",
+                  "thói quen đọc",
+                  "thoi quen doc"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được vai trò/giá trị/lời khuyên duy trì",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "vai trò",
+                  "vai tro",
+                  "giá trị",
+                  "gia tri",
+                  "lợi ích",
+                  "loi ich",
+                  "duy trì",
+                  "duy tri",
+                  "tri thức",
+                  "tri thuc"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5_q2",
+          "pts": 1.0,
+          "label": "Câu 2",
+          "prompt": "Chỉ ra một bằng chứng khách quan và một ý kiến chủ quan của người viết được thể hiện trong đoạn văn (1) hoặc đoạn văn (2).",
+          "hints": [
+            "Tìm thực tế dễ quan sát về cách học sinh dùng điện thoại hiện nay (hoặc con số cụ thể).",
+            "Tìm câu bắt đầu bằng “Tôi tin rằng...”."
+          ],
+          "answer": "• Bằng chứng khách quan: thực tế ngày nay với một chiếc điện thoại thông minh, học sinh có thể lướt hàng trăm video ngắn trong chưa đầy nửa giờ.\n• Ý kiến chủ quan: “Tôi tin rằng một người duy trì thói quen đọc 20 phút mỗi ngày sẽ trưởng thành vượt trội so với người chỉ tiếp nhận thông tin rời rạc trên mạng.”",
+          "rubric": [
+            {
+              "label": "Chỉ đúng bằng chứng khách quan (điện thoại thông minh / lướt hàng trăm video ngắn)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "khách quan",
+                  "khach quan"
+                ],
+                [
+                  "điện thoại",
+                  "dien thoai",
+                  "video ngắn",
+                  "video ngan",
+                  "nửa giờ",
+                  "nua gio"
+                ]
+              ]
+            },
+            {
+              "label": "Chỉ đúng ý kiến chủ quan (Tôi tin rằng / trưởng thành vượt trội / kho tàng bền vững)",
+              "pts": 0.5,
+              "groups": [
+                [
+                  "chủ quan",
+                  "chu quan"
+                ],
+                [
+                  "tôi tin rằng",
+                  "toi tin rang",
+                  "vượt trội",
+                  "vuot troi",
+                  "bền vững",
+                  "ben vung",
+                  "trưởng thành",
+                  "truong thanh"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5_q3",
+          "pts": 0.75,
+          "label": "Câu 3",
+          "prompt": "Giải thích nghĩa của từ Hán Việt “tri thức” trong câu: “Trong khi đó, sách vẫn là kho tàng tri thức bền vững nhất mà nhân loại tích lũy qua hàng nghìn năm.”",
+          "hints": [
+            "“Tri” nghĩa là hiểu biết; “thức” nghĩa là kiến thức, sự nhận thức."
+          ],
+          "answer": "“Tri thức” (tri: hiểu biết; thức: nhận thức, kiến thức) là những hiểu biết, kiến thức khoa học và kinh nghiệm sống mà con người tích lũy, đúc kết được qua học tập và thực tiễn.",
+          "rubric": [
+            {
+              "label": "Giải thích được nghĩa hiểu biết / kiến thức",
+              "pts": 0.6,
+              "groups": [
+                [
+                  "hiểu biết",
+                  "hieu biet",
+                  "kiến thức",
+                  "kien thuc"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu được nguồn gốc tích luỹ qua học tập/thực tiễn/kinh nghiệm",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "tích lũy",
+                  "tich luy",
+                  "kinh nghiệm",
+                  "kinh nghiem",
+                  "học tập",
+                  "hoc tap",
+                  "nhận thức",
+                  "nhan thuc",
+                  "thực tiễn",
+                  "thuc tien"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5_q4",
+          "pts": 1.0,
+          "label": "Câu 4",
+          "prompt": "“Một người duy trì thói quen đọc 20 phút mỗi ngày sẽ trưởng thành vượt trội so với người chỉ tiếp nhận thông tin rời rạc trên mạng”. Em có đồng tình với ý kiến này không? Vì sao?",
+          "hints": [
+            "Nêu rõ lập trường đồng tình hay không.",
+            "So sánh độ sâu của việc đọc sách liên tục với việc xem thông tin rời rạc, lướt nhanh."
+          ],
+          "answer": "Em đồng tình với ý kiến trên. Vì đọc sách mỗi ngày giúp rèn luyện khả năng tập trung, mở rộng vốn từ, hình thành tư duy logic và chiều sâu kiến thức. Ngược lại, thông tin rời rạc trên mạng thường ngắn, thiếu hệ thống và dễ làm con người mất kiên nhẫn khi tiếp nhận vấn đề phức tạp.",
+          "rubric": [
+            {
+              "label": "Nêu rõ lập trường đồng tình",
+              "pts": 0.3,
+              "groups": [
+                [
+                  "đồng tình",
+                  "dong tinh",
+                  "đồng ý",
+                  "dong y",
+                  "tán thành",
+                  "tan thanh"
+                ]
+              ]
+            },
+            {
+              "label": "Nêu lợi ích của đọc sách (tập trung, tư duy, chiều sâu, vốn từ)",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "tập trung",
+                  "tap trung",
+                  "tư duy",
+                  "tu duy",
+                  "vốn từ",
+                  "von tu",
+                  "chiều sâu",
+                  "chieu sau",
+                  "hệ thống",
+                  "he thong"
+                ]
+              ]
+            },
+            {
+              "label": "Chỉ hạn chế của thông tin rời rạc trên mạng",
+              "pts": 0.3,
+              "groups": [
+                [
+                  "rời rạc",
+                  "roi rac",
+                  "mạng",
+                  "mang",
+                  "thiếu hệ thống",
+                  "thieu he thong",
+                  "nông cạn",
+                  "nong can",
+                  "xao nhãng",
+                  "xao nhang"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p5_q5",
+          "pts": 1.75,
+          "label": "Câu 5 (Đoạn văn 5–7 câu)",
+          "minSentences": 5,
+          "maxSentences": 7,
+          "prompt": "Từ nội dung văn bản, em rút ra bài học gì cho bản thân trong việc rèn luyện thói quen đọc sách? Trả lời bằng một đoạn văn (khoảng 5 đến 7 câu).",
+          "hints": [
+            "Em sẽ giảm bớt thời gian gì và dành khung giờ nào trong ngày để đọc sách?",
+            "Em sẽ ghi chép hay áp dụng điều học được từ sách thế nào?"
+          ],
+          "answer": "Đoạn văn gợi ý (5–7 câu): Từ văn bản, em rút ra bài học cần chủ động xây dựng thói quen đọc sách ngay từ hôm nay. Trước hết, em sẽ hạn chế thời gian lướt điện thoại và các video ngắn không cần thiết. Mỗi tối trước khi đi ngủ, em sẽ dành ít nhất 15 đến 20 phút để đọc một cuốn sách mình yêu thích. Trong lúc đọc, em sẽ tập trung, gạch chân hoặc ghi lại những câu văn hay và kiến thức hữu ích. Em cũng sẽ thường xuyên trao đổi cảm nhận với bạn bè để nhớ lâu và hiểu sâu hơn. Duy trì đều đặn thói quen này chắc chắn sẽ giúp em học tốt hơn và trưởng thành hơn mỗi ngày.",
+          "rubric": [
+            {
+              "label": "Đảm bảo hình thức đoạn văn khoảng 5–7 câu",
+              "pts": 0.3,
+              "sentenceCheck": true,
+              "groups": []
+            },
+            {
+              "label": "Nêu kế hoạch đọc sách cụ thể (dành 15–20 phút, giảm lướt mạng/điện thoại)",
+              "pts": 0.4,
+              "groups": [
+                [
+                  "phút",
+                  "phut",
+                  "mỗi ngày",
+                  "moi ngay",
+                  "hạn chế",
+                  "han che",
+                  "điện thoại",
+                  "dien thoai",
+                  "kế hoạch",
+                  "ke hoach",
+                  "thói quen",
+                  "thoi quen"
+                ]
+              ]
+            },
+            {
+              "label": "Biết ghi chép/áp dụng/tập trung để hiểu sâu",
+              "pts": 0.3,
+              "groups": [
+                [
+                  "ghi lại",
+                  "ghi lai",
+                  "ghi chép",
+                  "ghi chep",
+                  "áp dụng",
+                  "ap dung",
+                  "tập trung",
+                  "tap trung",
+                  "trưởng thành",
+                  "truong thanh"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mcqs": [
+    {
+      "id": "v_m1",
+      "stage": 1,
+      "topic": "Cấu trúc đề HK1",
+      "q": "Đề kiểm tra cuối HK1 môn Ngữ văn 8 theo đề cương gồm hình thức và thời gian nào?",
+      "opts": [
+        "Tự luận, 90 phút.",
+        "Trắc nghiệm kết hợp tự luận, 60 phút.",
+        "Tự luận, 60 phút.",
+        "Trắc nghiệm hoàn toàn, 45 phút."
+      ],
+      "ans": 0,
+      "exp": "Mục A ghi rõ: Hình thức kiểm tra Tự luận, thời gian 90 phút (Đọc hiểu 5,0đ + Viết 5,0đ)."
+    },
+    {
+      "id": "v_m2",
+      "stage": 1,
+      "topic": "Thể loại Đọc hiểu",
+      "q": "Ngữ liệu phần Đọc hiểu (5,0 điểm) trong đề cương Ngữ văn 8 là thể loại nào?",
+      "opts": [
+        "Truyện ngắn.",
+        "Thơ lục bát.",
+        "Văn bản nghị luận.",
+        "Văn bản thông tin."
+      ],
+      "ans": 2,
+      "exp": "Đọc hiểu (5,0 điểm): Thể loại văn bản nghị luận; Tiếng Việt: Giải thích nghĩa của từ Hán Việt."
+    },
+    {
+      "id": "v_m3",
+      "stage": 1,
+      "topic": "Viết nghị luận",
+      "q": "Dạng bài Viết (5,0 điểm) trong đề cương yêu cầu bàn luận về phạm vi nào?",
+      "opts": [
+        "Một tác phẩm truyện dân gian.",
+        "Một vấn đề đời sống (con người trong mối quan hệ với cộng đồng, đất nước).",
+        "Thuyết minh một danh lam thắng cảnh.",
+        "Phân tích nhân vật trong tiểu thuyết."
+      ],
+      "ans": 1,
+      "exp": "Phần Viết yêu cầu viết bài văn nghị luận về một vấn đề đời sống (con người trong mối quan hệ với cộng đồng, đất nước)."
+    },
+    {
+      "id": "v_m4",
+      "stage": 1,
+      "topic": "Dàn ý SGK",
+      "q": "Theo dàn ý chung, phần Thân bài của bài văn nghị luận đời sống gồm những bước lập luận nào?",
+      "opts": [
+        "Kể lại sự việc → Miêu tả cảm xúc → Bình luận.",
+        "Giải thích vấn đề → Bàn luận (vì sao có ý kiến đó, đúng đắn thế nào, liên hệ mở rộng).",
+        "Tóm tắt tác phẩm → Phân tích nhân vật → Đánh giá nghệ thuật.",
+        "Nêu nguyên nhân → Liệt kê số liệu → Kết luận."
+      ],
+      "ans": 1,
+      "exp": "Thân bài gồm: Giải thích vấn đề và Bàn luận (vì sao có ý kiến như vậy, đúng đắn như thế nào, liên hệ mở rộng) kèm lí lẽ và bằng chứng."
+    },
+    {
+      "id": "v_m5",
+      "stage": 1,
+      "topic": "Bài tập 1 · Đố kị",
+      "q": "Từ Hán Việt “tự ti” trong Bài tập 1 có nghĩa là gì?",
+      "opts": [
+        "Luôn cho mình hơn người khác.",
+        "Tự đánh giá mình thấp kém, thiếu tự tin.",
+        "Tự hào về những điểm riêng của bản thân.",
+        "Bình thản trước lời khen chê."
+      ],
+      "ans": 1,
+      "exp": "“Tự” (bản thân) + “ti” (thấp kém) → tự đánh giá mình thấp kém, thiếu tự tin."
+    },
+    {
+      "id": "v_m6",
+      "stage": 1,
+      "topic": "Bài tập 1 · Đố kị",
+      "q": "Theo George Matthew Adams trong Bài tập 1, điểm giống nhau giữa những người thành công là gì?",
+      "opts": [
+        "Sự giàu có ngay từ nhỏ.",
+        "Sự may mắn ngẫu nhiên.",
+        "Sự tự tin.",
+        "Thói quen so sánh với người khác."
+      ],
+      "ans": 2,
+      "exp": "Đoạn (2) viết: “Đâu là điểm giống nhau giữa họ? Đó chính là sự tự tin.”"
+    },
+    {
+      "id": "v_m7",
+      "stage": 1,
+      "topic": "Bài tập 1 · Đố kị",
+      "q": "Câu nào sau đây thể hiện rõ nhất ý kiến/đánh giá chủ quan của người viết trong Bài tập 1?",
+      "opts": [
+        "Họ để mặc cho lòng tị hiềm, thói ganh tỵ, cảm giác tự ti gặm nhấm tâm trí ngày qua ngày.",
+        "Chị Thu Hằng là dịch giả cuốn sách.",
+        "Sách do NXB Tổng hợp TP.HCM xuất bản năm 2019.",
+        "Trích dẫn nằm ở trang 117."
+      ],
+      "ans": 0,
+      "exp": "Cách nói “gặm nhấm tâm trí ngày qua ngày” thể hiện góc nhìn, đánh giá mang tính chủ quan của tác giả."
+    },
+    {
+      "id": "v_m8",
+      "stage": 1,
+      "topic": "Bài tập 1 · Đố kị",
+      "q": "Tác giả Bài tập 1 khuyên ta nên làm gì thay vì ganh tỵ với thành công của người khác?",
+      "opts": [
+        "Từ bỏ mọi dự định để tránh thất bại.",
+        "Tập trung tâm trí vào ước mơ, tự hào về sự khác biệt và vui mừng trước thành công của người xung quanh.",
+        "Cố gắng bắt chước giống hệt người thành công.",
+        "Im lặng và tránh tiếp xúc với người giỏi."
+      ],
+      "ans": 1,
+      "exp": "Đoạn (3) khuyên tập trung vào ước mơ, tự hào về sự khác biệt và vui mừng trước may mắn, thành công của mọi người."
+    },
+    {
+      "id": "v_m9",
+      "stage": 1,
+      "topic": "Bài tập 2 · Ước mơ trẻ em",
+      "q": "Từ Hán Việt “định hướng” trong Bài tập 2 có nghĩa nào sau đây?",
+      "opts": [
+        "Thay đổi quyết định liên tục.",
+        "Xác định rõ phương hướng, con đường đúng đắn.",
+        "Cấm đoán để tránh sai lầm.",
+        "So sánh khả năng với người khác."
+      ],
+      "ans": 1,
+      "exp": "“Định” (xác định) + “hướng” (phương hướng) → chỉ ra, xác định phương hướng đúng đắn cho tương lai."
+    },
+    {
+      "id": "v_m10",
+      "stage": 1,
+      "topic": "Bài tập 2 · Ước mơ trẻ em",
+      "q": "Ai là chuyên gia được trích dẫn trực tiếp trong Bài tập 2 để tăng tính thuyết phục?",
+      "opts": [
+        "An-đéc-xen.",
+        "Bill Gates.",
+        "Trần Quốc Phúc.",
+        "George Matthew Adams."
+      ],
+      "ans": 2,
+      "exp": "Bài tập 2 trích lời khuyên trực tiếp của chuyên gia Trần Quốc Phúc."
+    },
+    {
+      "id": "v_m11",
+      "stage": 1,
+      "topic": "Bài tập 2 · Ước mơ trẻ em",
+      "q": "Trong Bài tập 2, đâu là “suy nghĩ sai lầm mà cha mẹ nên bỏ” trong quá trình định hướng ước mơ cho con?",
+      "opts": [
+        "Hỏi con thích gì và tin con làm được.",
+        "Áp đặt suy nghĩ, ép con thích những điều cha mẹ muốn.",
+        "Cho con tiếp cận những người thành công.",
+        "Để con chứng kiến cuộc sống của trẻ em nghèo."
+      ],
+      "ans": 1,
+      "exp": "Đoạn (3) chỉ rõ việc áp đặt suy nghĩ, ép con thích điều cha mẹ muốn là suy nghĩ sai lầm cần bỏ."
+    },
+    {
+      "id": "v_m12",
+      "stage": 1,
+      "topic": "Bài tập 2 · Ước mơ trẻ em",
+      "q": "Theo Bài tập 2, vì sao trẻ em thường có nhiều ước mơ bay bổng thay đổi liên tục?",
+      "opts": [
+        "Vì trẻ không có mục tiêu học tập.",
+        "Vì trí tưởng tượng phong phú và dễ ngưỡng mộ ai đó.",
+        "Vì trẻ không nghe lời phụ huynh.",
+        "Vì trẻ thiếu tài năng."
+      ],
+      "ans": 1,
+      "exp": "Đoạn (2) & (3): trẻ có trí tưởng tượng phong phú và thường có ước mơ mỗi khi ngưỡng mộ ai đó."
+    },
+    {
+      "id": "v_m13",
+      "stage": 1,
+      "topic": "Bài tập 3 · Ước mơ & Hành động",
+      "q": "Từ Hán Việt “sáng tạo” trong Bài tập 3 nghĩa là gì?",
+      "opts": [
+        "Lặp lại chính xác cách làm cũ.",
+        "Tạo ra những điều mới mẻ, độc đáo chưa từng có.",
+        "Ghi chép lại lời khuyên của người khác.",
+        "Học hỏi thụ động từ sách giáo khoa."
+      ],
+      "ans": 1,
+      "exp": "“Sáng” (khởi đầu, mở ra) + “tạo” (làm ra) → nghĩ ra, tạo nên điều mới mẻ, độc đáo."
+    },
+    {
+      "id": "v_m14",
+      "stage": 1,
+      "topic": "Bài tập 3 · Ước mơ & Hành động",
+      "q": "Trong Bài tập 3, tác giả lấy cặp bằng chứng nào để cho thấy ước mơ có thể nhỏ nhoi hoặc lớn lao?",
+      "opts": [
+        "Tấm và Cám.",
+        "Cô bé bán diêm và tỷ phú Bill Gates.",
+        "Đôn Ki-hô-tê và Xan-chô Pan-xa.",
+        "Sơn Tinh và Thủy Tinh."
+      ],
+      "ans": 1,
+      "exp": "Đoạn (1) đối chiếu ước mơ nhỏ nhoi của cô bé bán diêm với ước mơ lớn lao của tỷ phú Bill Gates."
+    },
+    {
+      "id": "v_m15",
+      "stage": 1,
+      "topic": "Bài tập 3 · Ước mơ & Hành động",
+      "q": "Theo Bài tập 3, điều kiện quyết định để ước mơ trở thành hiện thực là gì?",
+      "opts": [
+        "Chỉ cần mơ mộng thật nhiều mỗi ngày.",
+        "Đi kèm với hành động và nỗ lực thực hiện ước mơ.",
+        "Chờ đợi sự may mắn từ người khác.",
+        "Bắt đầu từ những ước mơ thật vĩ đại."
+      ],
+      "ans": 1,
+      "exp": "“Ước mơ chỉ trở thành hiện thực khi đi kèm với hành động và nỗ lực thực hiện ước mơ.”"
+    },
+    {
+      "id": "v_m16",
+      "stage": 1,
+      "topic": "Yếu tố Hán Việt",
+      "q": "Yếu tố “tị” trong từ Hán Việt “tị hiềm” (Bài tập 1) gần nghĩa với từ nào sau đây?",
+      "opts": [
+        "Yêu thương, che chở.",
+        "Tránh né, ganh ghét.",
+        "Tự tin, mạnh mẽ.",
+        "Trung thực, thẳng thắn."
+      ],
+      "ans": 1,
+      "exp": "“Tị hiềm” chỉ lòng ganh ghét, soi mói, mang thành kiến nhỏ nhen đối với người khác."
+    },
+    {
+      "id": "v_m17",
+      "stage": 1,
+      "topic": "Kĩ năng viết đoạn",
+      "q": "Câu 5 ở cả 3 bài tập Đọc hiểu yêu cầu trình bày bài học rút ra bằng hình thức và dung lượng nào?",
+      "opts": [
+        "Một bài văn dài 600 chữ.",
+        "Một đoạn văn khoảng 5 đến 7 câu.",
+        "Một sơ đồ tư duy.",
+        "Ba gạch đầu dòng ngắn."
+      ],
+      "ans": 1,
+      "exp": "Cả 3 bài tập đều yêu cầu trả lời Câu 5 bằng một đoạn văn khoảng 5 đến 7 câu."
+    },
+    {
+      "id": "v_m18",
+      "stage": 1,
+      "topic": "Phần Viết · Nghị luận",
+      "q": "Trong phần II (Viết), cả 3 đề nghị luận (tinh thần chống ngoại xâm, ý thức xây dựng cộng đồng, chủ quyền dân tộc trong thời bình) đều yêu cầu dung lượng khoảng bao nhiêu chữ?",
+      "opts": [
+        "Khoảng 200 chữ.",
+        "Khoảng 400 chữ.",
+        "Khoảng 600 chữ.",
+        "Khoảng 1000 chữ."
+      ],
+      "ans": 2,
+      "exp": "Cả Đề 1, Đề 2 và Đề 3 đều yêu cầu viết bài văn nghị luận khoảng 600 chữ."
+    }
+  ],
+  "tfs": [
+    {
+      "id": "v_tf1",
+      "stage": 2,
+      "title": "Bộ 1 · Kiểm chứng Bài tập 1 (Đố kị)",
+      "stem": "Dựa vào văn bản Bài tập 1 (George Matthew Adams), xác định các nhận định sau Đúng hay Sai:",
+      "items": [
+        {
+          "label": "a",
+          "text": "Đố kị là trạng thái bực tức, khó chịu trước may mắn và thành công của người khác.",
+          "ans": true,
+          "exp": "Đúng với câu mở đầu đoạn (1)."
+        },
+        {
+          "label": "b",
+          "text": "Người thành công không muốn nhắc đến thành công của người khác và hay tìm cách chê bai.",
+          "ans": false,
+          "exp": "Sai — đó là biểu hiện của kẻ thất bại, không phải người thành công."
+        },
+        {
+          "label": "c",
+          "text": "Theo tác giả, con người sinh ra trong sự khác biệt và bình đẳng, mỗi người đều là duy nhất.",
+          "ans": true,
+          "exp": "Đúng với đoạn (3)."
+        },
+        {
+          "label": "d",
+          "text": "Từ “tự ti” là từ thuần Việt dùng để chỉ sự kiêu ngạo, tự cao.",
+          "ans": false,
+          "exp": "Sai — “tự ti” là từ Hán Việt chỉ tâm lí tự thấy mình thấp kém."
+        }
+      ]
+    },
+    {
+      "id": "v_tf2",
+      "stage": 2,
+      "title": "Bộ 2 · Kiểm chứng Bài tập 2 (Ước mơ của trẻ)",
+      "stem": "Dựa vào văn bản Bài tập 2 (Văn Huyên), xác định các nhận định sau Đúng hay Sai:",
+      "items": [
+        {
+          "label": "a",
+          "text": "Nhiều phụ huynh đưa con đi học nhiều khóa bồi dưỡng tài năng vì cho rằng chúng bổ ích và có giá trị.",
+          "ans": true,
+          "exp": "Đúng với đoạn (1)."
+        },
+        {
+          "label": "b",
+          "text": "Trẻ em luôn giữ nguyên một ước mơ duy nhất từ nhỏ đến lớn.",
+          "ans": false,
+          "exp": "Sai — trẻ thường xuyên có ước mơ mới mỗi khi ngưỡng mộ ai đó."
+        },
+        {
+          "label": "c",
+          "text": "Việc ép con thích những điều cha mẹ muốn bị các chuyên gia đánh giá là suy nghĩ sai lầm cần bỏ.",
+          "ans": true,
+          "exp": "Đúng với đoạn (3)."
+        },
+        {
+          "label": "d",
+          "text": "Chuyên gia khuyên cha mẹ không nên cho con chứng kiến cuộc sống của trẻ em nghèo.",
+          "ans": false,
+          "exp": "Sai — chuyên gia khuyên đồng thời để con chứng kiến cuộc sống của trẻ em nghèo."
+        }
+      ]
+    },
+    {
+      "id": "v_tf3",
+      "stage": 2,
+      "title": "Bộ 3 · Kiểm chứng Bài tập 3 & Dàn ý Viết",
+      "stem": "Dựa vào văn bản Bài tập 3 và Dàn ý chung trong đề cương, xác định các nhận định sau Đúng hay Sai:",
+      "items": [
+        {
+          "label": "a",
+          "text": "Câu chuyện cô bé bán diêm và tỷ phú Bill Gates là bằng chứng khách quan làm sáng tỏ sự đa dạng của ước mơ.",
+          "ans": true,
+          "exp": "Đúng — đây là các nhân vật/câu chuyện được dẫn chứng cụ thể."
+        },
+        {
+          "label": "b",
+          "text": "Theo tác giả, chỉ cần biết mơ mộng đẹp đẽ là đủ để ước mơ tự trở thành hiện thực.",
+          "ans": false,
+          "exp": "Sai — tác giả khẳng định “chỉ mơ thôi thì chưa đủ”, phải đi kèm hành động và nỗ lực."
+        },
+        {
+          "label": "c",
+          "text": "Trong dàn ý chung, phần Thân bài bắt buộc phải có lí lẽ và bằng chứng phù hợp cho từng ý.",
+          "ans": true,
+          "exp": "Đúng với mục B và Dàn ý chung."
+        },
+        {
+          "label": "d",
+          "text": "Phần Kết bài chỉ cần nhắc lại nguyên văn câu Mở bài, không cần nêu phương hướng hành động.",
+          "ans": false,
+          "exp": "Sai — Kết bài cần nêu ý nghĩa của vấn đề nghị luận và phương hướng hành động."
+        }
+      ]
+    }
+  ],
+  "essays": [
+    {
+      "id": "w1",
+      "title": "Đề 1 · Tinh thần chống ngoại xâm của dân tộc ta",
+      "prompt": "Hãy viết bài văn nghị luận (khoảng 600 chữ) bàn về tinh thần chống ngoại xâm của dân tộc ta.",
+      "hints": [
+        "Mở bài: Giới thiệu truyền thống yêu nước, nhấn mạnh tinh thần chống ngoại xâm của dân tộc.",
+        "Thân bài: Giải thích (tinh thần chống ngoại xâm là gì?) → Chứng minh qua các mốc lịch sử tiêu biểu → Ý nghĩa và liên hệ trách nhiệm học sinh thời bình.",
+        "Kết bài: Khẳng định giá trị bền vững và phương hướng rèn luyện của bản thân."
+      ],
+      "outline": "I. Mở bài: Nêu vấn đề nghị luận về tinh thần chống ngoại xâm.\nII. Thân bài:\n1. Giải thích: Ý chí kiên cường, đoàn kết đứng lên bảo vệ độc lập, chủ quyền trước kẻ thù xâm lược.\n2. Bàn luận:\n  a. Vì sao dân tộc ta có tinh thần ấy? (yêu nước nồng nàn, gắn bó máu thịt với quê hương).\n  b. Đúng đắn/vĩ đại như thế nào? (bằng chứng: Hai Bà Trưng, Ngô Quyền, Trần Hưng Đạo, Lê Lợi, Quang Trung, hai cuộc kháng chiến chống Pháp – Mỹ).\n  c. Liên hệ, mở rộng: Phê phán thái độ thờ ơ với lịch sử; trách nhiệm thế hệ trẻ hôm nay.\nIII. Kết bài: Nêu ý nghĩa của vấn đề và phương hướng hành động.",
+      "rubric": [
+        {
+          "label": "Đảm bảo bố cục bài nghị luận (Mở – Thân – Kết)",
+          "pts": 0.2,
+          "groups": [
+            [
+              "mở đầu",
+              "dân tộc ta",
+              "tinh thần chống ngoại xâm",
+              "yêu nước",
+              "độc lập"
+            ]
+          ]
+        },
+        {
+          "label": "Giải thích được tinh thần chống ngoại xâm / bảo vệ độc lập chủ quyền",
+          "pts": 0.2,
+          "groups": [
+            [
+              "bảo vệ",
+              "bao ve",
+              "độc lập",
+              "doc lap",
+              "chủ quyền",
+              "chu quyen",
+              "đoàn kết",
+              "doan ket",
+              "kiên cường",
+              "kien cuong"
+            ]
+          ]
+        },
+        {
+          "label": "Nêu được bằng chứng lịch sử cụ thể (Bạch Đằng, Trần Hưng Đạo, Hai Bà Trưng, Điện Biên Phủ...)",
+          "pts": 0.3,
+          "groups": [
+            [
+              "hai bà trưng",
+              "ngô quyền",
+              "ngô quyen",
+              "bạch đằng",
+              "trần hưng đạo",
+              "lê lợi",
+              "quang trung",
+              "hồ chí minh",
+              "điện biên phủ",
+              "chống pháp",
+              "chống mỹ",
+              "30/4"
+            ]
+          ]
+        },
+        {
+          "label": "Liên hệ trách nhiệm học sinh / thế hệ trẻ hôm nay",
+          "pts": 0.3,
+          "groups": [
+            [
+              "học sinh",
+              "hoc sinh",
+              "thế hệ trẻ",
+              "the he tre",
+              "trách nhiệm",
+              "trach nhiem",
+              "học tập",
+              "hoc tap",
+              "rèn luyện",
+              "ren luyen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "title": "Đề 2 · Ý thức xây dựng cộng đồng",
+      "prompt": "Hãy viết bài văn nghị luận (khoảng 600 chữ) bàn về ý thức xây dựng cộng đồng trong xã hội ngày nay.",
+      "hints": [
+        "Mở bài: Nêu vai trò của mối quan hệ giữa cá nhân và cộng đồng trong xã hội hiện đại.",
+        "Thân bài: Giải thích (ý thức xây dựng cộng đồng là gì?) → Nêu biểu hiện tích cực & dẫn chứng thực tế → Phê phán lối sống ích kỉ, vô cảm → Bài học hành động.",
+        "Kết bài: Khẳng định sức mạnh tập thể và lời kêu gọi/phương hướng bản thân."
+      ],
+      "outline": "I. Mở bài: Nêu vấn đề nghị luận về ý thức xây dựng cộng đồng.\nII. Thân bài:\n1. Giải thích: Tinh thần trách nhiệm, sẻ chia, hợp tác vì lợi ích chung của tập thể, xã hội.\n2. Bàn luận:\n  a. Vì sao cần có? (con người không thể sống tách rời xã hội; giúp cộng đồng văn minh, bền vững).\n  b. Biểu hiện & bằng chứng: Bảo vệ môi trường, hiến máu, thiện nguyện mùa lũ, tuân thủ luật giao thông, hỗ trợ người yếu thế.\n  c. Liên hệ, mở rộng: Phê phán thói ích kỉ, vô cảm, xả rác bừa bãi; vai trò học sinh.\nIII. Kết bài: Khẳng định ý nghĩa và phương hướng hành động cụ thể.",
+      "rubric": [
+        {
+          "label": "Giải thích được ý nghĩa của ý thức cộng đồng / lợi ích chung",
+          "pts": 0.25,
+          "groups": [
+            [
+              "cộng đồng",
+              "cong dong",
+              "lợi ích chung",
+              "loi ich chung",
+              "tập thể",
+              "tap the",
+              "sẻ chia",
+              "se chia",
+              "trách nhiệm",
+              "trach nhiem"
+            ]
+          ]
+        },
+        {
+          "label": "Nêu được biểu hiện/bằng chứng thực tế (thiện nguyện, môi trường, giao thông, giúp đỡ)",
+          "pts": 0.3,
+          "groups": [
+            [
+              "môi trường",
+              "moi truong",
+              "thiện nguyện",
+              "thien nguyen",
+              "từ thiện",
+              "tu thien",
+              "giao thông",
+              "giao thong",
+              "bão lũ",
+              "bao lu",
+              "hiến máu",
+              "hien mau",
+              "giúp đỡ",
+              "giup do"
+            ]
+          ]
+        },
+        {
+          "label": "Biết phê phán/mở rộng lối sống ích kỉ, vô cảm",
+          "pts": 0.2,
+          "groups": [
+            [
+              "ích kỉ",
+              "ich ki",
+              "ích kỷ",
+              "ich ky",
+              "vô cảm",
+              "vo cam",
+              "thờ ơ",
+              "tho o",
+              "phê phán",
+              "phe phan",
+              "xả rác",
+              "xa rac"
+            ]
+          ]
+        },
+        {
+          "label": "Liên hệ hành động của bản thân/học sinh",
+          "pts": 0.25,
+          "groups": [
+            [
+              "học sinh",
+              "hoc sinh",
+              "bản thân",
+              "ban than",
+              "em sẽ",
+              "em se",
+              "chúng ta",
+              "chung ta",
+              "rèn luyện",
+              "ren luyen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "title": "Đề 3 · Chủ quyền dân tộc trong thời bình",
+      "prompt": "Hãy viết bài văn nghị luận (khoảng 600 chữ) bàn về chủ quyền dân tộc trong thời bình của đất nước.",
+      "hints": [
+        "Mở bài: Đất nước hoà bình nhưng nhiệm vụ bảo vệ chủ quyền có bao giờ dừng lại?",
+        "Thân bài: Giải thích (chủ quyền gồm những mặt nào: lãnh thổ, biển đảo, không gian mạng, văn hoá?) → Vì sao cần giữ gìn ngay trong thời bình? → Dẫn chứng → Liên hệ học sinh.",
+        "Kết bài: Khẳng định ý nghĩa thiêng liêng và hành động thiết thực."
+      ],
+      "outline": "I. Mở bài: Nêu vấn đề nghị luận về chủ quyền dân tộc trong thời bình.\nII. Thân bài:\n1. Giải thích: Quyền làm chủ độc lập, toàn vẹn lãnh thổ (đất liền, vùng trời, biển đảo, Hoàng Sa – Trường Sa) và cả chủ quyền văn hoá, không gian mạng.\n2. Bàn luận:\n  a. Vì sao vẫn phải bảo vệ trong thời bình? (nguy cơ xâm phạm vẫn tiềm ẩn; hòa bình là thành quả xương máu).\n  b. Biểu hiện & bằng chứng: Chiến sĩ biên phòng, hải quân, cảnh sát biển; công dân quảng bá văn hoá, tỉnh táo trên mạng xã hội.\n  c. Liên hệ, mở rộng: Phê phán sự thờ ơ, lan truyền thông tin sai lệch; học sinh học tốt, tìm hiểu đúng lịch sử – địa lí.\nIII. Kết bài: Ý nghĩa thiêng liêng và phương hướng hành động.",
+      "rubric": [
+        {
+          "label": "Giải thích được chủ quyền dân tộc / lãnh thổ / biển đảo",
+          "pts": 0.25,
+          "groups": [
+            [
+              "chủ quyền",
+              "chu quyen",
+              "lãnh thổ",
+              "lanh tho",
+              "biển đảo",
+              "bien dao",
+              "toàn vẹn",
+              "toan ven",
+              "độc lập",
+              "doc lap"
+            ]
+          ]
+        },
+        {
+          "label": "Lí giải vì sao cần bảo vệ chủ quyền ngay trong thời bình",
+          "pts": 0.25,
+          "groups": [
+            [
+              "thời bình",
+              "thoi binh",
+              "hoà bình",
+              "hoa binh",
+              "tiềm ẩn",
+              "tiem an",
+              "xương máu",
+              "xuong mau",
+              "văn hoá",
+              "van hoa",
+              "không gian mạng",
+              "khong gian mang"
+            ]
+          ]
+        },
+        {
+          "label": "Nêu được bằng chứng cụ thể (Hoàng Sa, Trường Sa, biên phòng, hải quân...)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "hoàng sa",
+              "trường sa",
+              "biên phòng",
+              "bien phong",
+              "hải quân",
+              "hai quan",
+              "cảnh sát biển",
+              "canh sat bien",
+              "chiến sĩ",
+              "chien si"
+            ]
+          ]
+        },
+        {
+          "label": "Liên hệ trách nhiệm học sinh (học tập, cảnh giác thông tin sai lệch)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "học sinh",
+              "hoc sinh",
+              "bản thân",
+              "ban than",
+              "mạng xã hội",
+              "mang xa hoi",
+              "thông tin",
+              "thong tin",
+              "trách nhiệm",
+              "trach nhiem"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const STAGES = [
+  { id: 1, type: "mcq", tag: "Chặng 1 · Trắc nghiệm", title: "Nghị luận & Tiếng Việt", desc: "18 câu hỏi về vấn đề chính, bằng chứng khách quan/chủ quan, nghĩa từ Hán Việt." },
+  { id: 2, type: "tf", tag: "Chặng 2 · Đúng / Sai", title: "Kiểm chứng 3 văn bản", desc: "3 bộ câu hỏi (12 nhận định) đối chiếu trực tiếp nội dung 3 bài đọc hiểu." },
+  { id: 3, type: "reading", tag: "Chặng 3 · Đọc hiểu 5,0đ", title: "Luyện 3 bài đọc hiểu", desc: "25 câu tự luận chuẩn đề (3 bài đề cương + 2 bài luyện thêm × 5 câu), có gợi ý mở &amp; chấm tự động." },
+  { id: 4, type: "writing", tag: "Chặng 4 · Viết 5,0đ", title: "Lò rèn Viết 600 chữ", desc: "3 đề nghị luận kèm dàn ý SGK tương tác, bộ đếm số từ realtime và chấm tự động." },
+  { id: 5, type: "full", tag: "Toàn đề cương", title: "Full khách quan (21 câu)", desc: "Tổng hợp trộn mới toàn bộ 18 câu TN + 3 bộ Đúng/Sai để rèn phản xạ nhanh." }
+];
+
+const BOSSES = [
+  { id: "vb1", name: "Bóng Tối Đố Kị", emoji: "🎭", quote: "“Bằng chứng khách quan hay ý kiến chủ quan — ngươi phân biệt nổi không?”", filter: () => DATA.mcqs.filter(q => q.stage === 1 && (q.topic.includes("Bài tập 1") || q.topic.includes("Hán Việt"))), hp: 90, hearts: 4 },
+  { id: "vb2", name: "Kẻ Áp Đặt Ước Mơ", emoji: "🌫️", quote: "“Hiểu sai nghĩa ‘định hướng’ là giấc mơ tan biến đấy!”", filter: () => DATA.mcqs.filter(q => q.topic.includes("Bài tập 2") || q.topic.includes("Cấu trúc") || q.topic.includes("Thể loại")), hp: 90, hearts: 4 },
+  { id: "vb3", name: "Tượng Đài Lì Đòn", emoji: "🗿", quote: "“Chỉ mơ thôi thì chưa đủ — trả lời đúng mới xuyên thủng giáp ta!”", filter: () => DATA.tfs, mode: "tf", hp: 90, hearts: 4 },
+  { id: "vb4", name: "Thánh Bút Nghị Luận", emoji: "👑", quote: "“Trùm cuối thư phòng — chinh phục cả Hán Việt, Đọc hiểu và Lập luận!”", filter: () => [...DATA.mcqs, ...DATA.tfs], mixed: true, hp: 140, hearts: 5 }
+];
+
+const STORAGE_KEY = "ink_quill_8_profiles_v1";
+let currentUser = null;
+let soundOn = true;
+let audioCtx = null;
+let timerHandle = null;
+let timerSec = 0;
+let session = null;
+let lastReplayFn = null;
+
+function safeLoad() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; } }
+function safeSave(o) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(o)); } catch {} }
+function ensureProfile(name, cls) {
+  const all = safeLoad();
+  const key = `${name.trim().toLowerCase()}__${cls.trim().toLowerCase()}`;
+  if (!all[key]) { all[key] = { name: name.trim(), cls: cls.trim(), xp: 0, mcqOk: {}, tfOk: {}, readOk: {}, writeOk: {}, bossWin: {} }; safeSave(all); }
+  return { key, data: all[key] };
+}
+function saveUser() { if (!currentUser) return; const all = safeLoad(); all[currentUser.key] = currentUser.data; safeSave(all); }
+
+function playTone(f, d = 0.12, type = "triangle", v = 0.07) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d);
+  } catch {}
+}
+const sfxOk = () => { playTone(560, 0.08); setTimeout(() => playTone(820, 0.14), 70); };
+const sfxBad = () => playTone(200, 0.18, "sawtooth", 0.05);
+const sfxWin = () => [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.16), i*85));
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function prepareMcq(q) { return { kind: "mcq", id: q.id, topic: q.topic, q: q.q, exp: q.exp, opts: shuffle(q.opts.map((text, idx) => ({ text, isAns: idx === q.ans }))) }; }
+function prepareTf(t) { return { kind: "tf", id: t.id, title: t.title, stem: t.stem, items: shuffle(t.items.map(x => ({ ...x }))) }; }
+
+function countWords(txt) { const s = (txt || "").trim(); return s ? s.split(/\s+/).length : 0; }
+function countSentences(txt) { const s = (txt || "").trim(); if (!s) return 0; return s.split(/[.!?…]+/).filter(x => x.trim().length > 1).length; }
+
+function gradeByRubric(rubric, rawText, maxScore = 1.0, minSent = 0, maxSent = 99) {
+  const norm = (rawText || "").toLowerCase().replace(/\s+/g, " ").trim();
+  const sCnt = countSentences(rawText);
+  let total = 0;
+  const details = (rubric || []).map(item => {
+    let ok = false;
+    if (item.sentenceCheck) {
+      ok = sCnt >= minSent && sCnt <= maxSent;
+    } else {
+      ok = (item.groups || []).every(alts => alts.some(tok => norm.includes(tok.toLowerCase())));
+    }
+    const scaled = Math.round(item.pts * maxScore * 100) / 100;
+    if (ok) total += scaled;
+    return { label: item.sentenceCheck ? `${item.label} (bạn viết: ${sCnt} câu)` : item.label, pts: scaled, ok };
+  });
+  return { score: Math.min(maxScore, Math.round(total * 100) / 100), maxScore, details };
+}
+
+function renderGradeHtml(res) {
+  const rows = res.details.map(d =>
+    `<div style="margin:3px 0;">${d.ok ? "✅" : "❌"} <span>${d.label}</span> <strong style="color:${d.ok ? "#6ee7b7" : "#fda4af"};">(${d.ok ? "+" + d.pts.toFixed(2) : "0.00"}/${d.pts.toFixed(2)}đ)</strong></div>`
+  ).join("");
+  return `<div style="font-weight:800; margin-bottom:5px;">Điểm tự động: <span class="grad-text">${res.score.toFixed(2)} / ${res.maxScore.toFixed(2)} điểm</span></div>${rows}`;
+}
+
+function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } document.getElementById("stickyTimer").classList.add("hidden"); }
+function startTimer(sec, onDone) {
+  stopTimer(); timerSec = sec;
+  const el = document.getElementById("stickyTimer"); el.classList.remove("hidden");
+  const draw = () => { const m = Math.floor(timerSec/60), s = timerSec%60; el.textContent = `⏱ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; };
+  draw();
+  timerHandle = setInterval(() => { timerSec--; if (timerSec <= 0) { stopTimer(); draw(); if (onDone) onDone(); } else draw(); }, 1000);
+}
+function showView(id) { ["viewLogin","viewLobby","viewQuiz","viewReading","viewWriting","viewMock","viewResult"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function updateHud() {
+  if (!currentUser) { document.getElementById("hudStudent").textContent = "Chưa đăng nhập"; document.getElementById("hudXP").textContent = "0"; document.getElementById("hudCombo").textContent = "0"; return; }
+  document.getElementById("hudStudent").textContent = `${currentUser.data.name} · ${currentUser.data.cls}`;
+  document.getElementById("hudXP").textContent = currentUser.data.xp;
+  document.getElementById("hudCombo").textContent = session ? session.combo : 0;
+}
+
+function renderLobby() {
+  stopTimer(); session = null; updateHud();
+  document.getElementById("greetName").textContent = `${currentUser.data.name} (${currentUser.data.cls})`;
+  const mcqCnt = Object.keys(currentUser.data.mcqOk).length;
+  const readCnt = Object.keys(currentUser.data.readOk).length;
+  const writeCnt = Object.keys(currentUser.data.writeOk).length;
+  const bossCnt = Object.keys(currentUser.data.bossWin).length;
+  document.getElementById("stMcq").textContent = `${mcqCnt}/${DATA.mcqs.length}`;
+  document.getElementById("stRead").textContent = `${readCnt}/25`;
+  document.getElementById("stWrite").textContent = `${writeCnt}/${DATA.essays.length}`;
+  document.getElementById("stBoss").textContent = `${bossCnt}/${BOSSES.length}`;
+
+  const sg = document.getElementById("stageGrid"); sg.innerHTML = "";
+  STAGES.forEach(st => {
+    let pct = 0;
+    if (st.type === "mcq") pct = Math.round(mcqCnt / DATA.mcqs.length * 100);
+    else if (st.type === "tf") pct = Math.round(Object.keys(currentUser.data.tfOk).length / DATA.tfs.length * 100);
+    else if (st.type === "reading") pct = Math.round(readCnt / 25 * 100);
+    else if (st.type === "writing") pct = Math.round(writeCnt / DATA.essays.length * 100);
+    else pct = Math.round((mcqCnt + Object.keys(currentUser.data.tfOk).length) / (DATA.mcqs.length + DATA.tfs.length) * 100);
+    const card = document.createElement("div"); card.className = "stage-card";
+    card.innerHTML = `
+      <span class="stage-tag">${st.tag}</span>
+      <h4 class="stage-title">${st.title}</h4>
+      <p class="stage-desc">${st.desc}</p>
+      <div class="progress"><span style="width:${pct}%"></span></div>
+      <div style="font-size:12px; color:var(--muted);">Hoàn thành ${pct}%</div>
+      <button class="btn btn-primary btn-sm">Bắt đầu chặng</button>`;
+    card.querySelector("button").addEventListener("click", () => launchStage(st));
+    sg.appendChild(card);
+  });
+
+  const bg = document.getElementById("bossGrid"); bg.innerHTML = "";
+  BOSSES.forEach(b => {
+    const won = !!currentUser.data.bossWin[b.id];
+    const card = document.createElement("div"); card.className = "stage-card";
+    card.style.borderColor = won ? "rgba(52,211,153,0.5)" : "rgba(251,113,133,0.4)";
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:30px;">${b.emoji}</span>
+        <span class="badge ${won ? "emerald" : "rose"}">${won ? "ĐÃ HẠ GỤC" : `HP ${b.hp}`}</span>
+      </div>
+      <h4 class="stage-title">${b.name}</h4>
+      <p class="stage-desc">${b.quote}</p>
+      <button class="btn ${won ? "btn-sm" : "btn-rose btn-sm"}">${won ? "Thách đấu lại" : "⚔️ Tấn công Boss"}</button>`;
+    card.querySelector("button").addEventListener("click", () => launchBoss(b));
+    bg.appendChild(card);
+  });
+  showView("viewLobby");
+}
+
+function launchStage(st) {
+  if (st.type === "reading") { openReading(0); return; }
+  if (st.type === "writing") { openWriting(0); return; }
+  let items = [];
+  if (st.type === "mcq") items = shuffle(DATA.mcqs).map(prepareMcq);
+  else if (st.type === "tf") items = shuffle(DATA.tfs).map(prepareTf);
+  else items = shuffle([...DATA.mcqs.map(prepareMcq), ...DATA.tfs.map(prepareTf)]);
+  lastReplayFn = () => launchStage(st);
+  startQuizSession(st.title, items, null);
+}
+function launchBoss(boss) {
+  const raw = boss.filter();
+  const items = boss.mode === "tf" ? shuffle(raw).map(prepareTf)
+    : boss.mixed ? shuffle(raw.map(x => x.items ? prepareTf(x) : prepareMcq(x)))
+    : shuffle(raw).map(prepareMcq);
+  lastReplayFn = () => launchBoss(boss);
+  startQuizSession(`BOSS: ${boss.name}`, items, boss);
+}
+function startQuizSession(title, items, boss) {
+  stopTimer();
+  session = { title, items, idx: 0, correct: 0, wrongItems: [], combo: 0, maxCombo: 0, xpGained: 0, boss: boss ? { ...boss, curHp: boss.hp, maxHp: boss.hp, hearts: boss.hearts, maxHearts: boss.hearts } : null, tfChoices: {} };
+  document.getElementById("quizModeBadge").textContent = title;
+  document.getElementById("bossArena").classList.toggle("hidden", !boss);
+  if (boss) updateBossHud();
+  updateHud(); showView("viewQuiz"); renderQuestion();
+}
+function updateBossHud() {
+  const b = session.boss; if (!b) return;
+  document.getElementById("bossEmoji").textContent = b.emoji;
+  document.getElementById("bossName").textContent = b.name;
+  document.getElementById("bossQuote").textContent = b.quote;
+  document.getElementById("bossHpBar").style.width = Math.max(0, Math.round(b.curHp / b.maxHp * 100)) + "%";
+  document.getElementById("bossHpText").textContent = `HP: ${Math.max(0, b.curHp)}/${b.maxHp}`;
+  document.getElementById("playerHearts").textContent = "❤️".repeat(Math.max(0, b.hearts)) + "🖤".repeat(Math.max(0, b.maxHearts - b.hearts));
+  document.getElementById("bossCritText").textContent = `Sát thương ×${Math.min(3, 1 + Math.floor(session.combo / 3) * 0.5)}`;
+}
+
+function renderQuestion() {
+  const item = session.items[session.idx];
+  const total = session.items.length;
+  document.getElementById("qCounter").textContent = `Câu ${session.idx + 1} / ${total}`;
+  document.getElementById("qProgBar").style.width = Math.round(session.idx / total * 100) + "%";
+  document.getElementById("qFeedback").innerHTML = "";
+  const btnNext = document.getElementById("btnNextQ"), btnCheckTf = document.getElementById("btnCheckTf");
+  btnNext.disabled = true; btnNext.textContent = session.idx + 1 >= total ? "Xem kết quả →" : "Câu tiếp theo →";
+  btnCheckTf.style.display = "none";
+  const body = document.getElementById("qBody"); body.innerHTML = "";
+
+  if (item.kind === "mcq") {
+    document.getElementById("qTopic").textContent = item.topic;
+    document.getElementById("qStem").textContent = item.q;
+    const ow = document.createElement("div"); ow.className = "opts";
+    const letters = ["A","B","C","D"];
+    item.opts.forEach((op, oi) => {
+      const b = document.createElement("button"); b.className = "opt";
+      b.innerHTML = `<span class="opt-key">${letters[oi]}</span><span>${op.text}</span>`;
+      b.addEventListener("click", () => {
+        const all = ow.querySelectorAll(".opt");
+        if ([...all].some(x => x.disabled)) return;
+        all.forEach((x, i) => { x.disabled = true; if (item.opts[i].isAns) x.classList.add("correct"); else if (i === oi) x.classList.add("wrong"); });
+        registerOutcome(item, op.isAns, item.exp);
+      });
+      ow.appendChild(b);
+    });
+    body.appendChild(ow);
+  } else {
+    document.getElementById("qTopic").textContent = item.title;
+    document.getElementById("qStem").textContent = item.stem;
+    session.tfChoices = {};
+    const wrap = document.createElement("div"); wrap.className = "grid"; wrap.style.gap = "10px";
+    const ls = ["a","b","c","d"];
+    item.items.forEach((st, si) => {
+      const row = document.createElement("div"); row.className = "tf-item"; row.dataset.si = si;
+      row.innerHTML = `<div class="tf-text"><strong>${ls[si]})</strong> ${st.text}</div><div class="tf-btns"><button class="tf-btn" data-val="true">Đúng</button><button class="tf-btn" data-val="false">Sai</button></div><div class="tf-exp hidden"></div>`;
+      row.querySelectorAll(".tf-btn").forEach(tb => {
+        tb.addEventListener("click", () => {
+          if (tb.disabled) return;
+          const v = tb.dataset.val === "true"; session.tfChoices[si] = v;
+          row.querySelectorAll(".tf-btn").forEach(x => x.classList.remove("active-t","active-f"));
+          tb.classList.add(v ? "active-t" : "active-f");
+          btnCheckTf.disabled = Object.keys(session.tfChoices).length < item.items.length;
+        });
+      });
+      wrap.appendChild(row);
+    });
+    body.appendChild(wrap);
+    btnCheckTf.style.display = "inline-flex"; btnCheckTf.disabled = true;
+    btnCheckTf.onclick = () => {
+      btnCheckTf.disabled = true; let okCnt = 0;
+      wrap.querySelectorAll(".tf-item").forEach(row => {
+        const si = Number(row.dataset.si), st = item.items[si], ok = session.tfChoices[si] === st.ans;
+        if (ok) okCnt++;
+        row.querySelectorAll(".tf-btn").forEach(x => x.disabled = true);
+        const e = row.querySelector(".tf-exp"); e.classList.remove("hidden");
+        e.innerHTML = `${ok ? "✅" : "❌"} Đáp án: <strong>${st.ans ? "Đúng" : "Sai"}</strong>. ${st.exp}`;
+      });
+      registerOutcome(item, okCnt === item.items.length, `Đúng ${okCnt}/${item.items.length} nhận định.`);
+    };
+  }
+}
+
+function registerOutcome(item, isOk, expText) {
+  const fb = document.getElementById("qFeedback");
+  if (isOk) {
+    sfxOk(); session.correct++; session.combo++; session.maxCombo = Math.max(session.maxCombo, session.combo);
+    const gain = item.kind === "tf" ? 25 : 15; session.xpGained += gain; currentUser.data.xp += gain;
+    if (item.kind === "mcq") currentUser.data.mcqOk[item.id] = true; else currentUser.data.tfOk[item.id] = true;
+    saveUser();
+    let extra = "";
+    if (session.boss) {
+      const mult = Math.min(3, 1 + Math.floor(session.combo / 3) * 0.5);
+      const dmg = Math.round((item.kind === "tf" ? 32 : 22) * mult);
+      session.boss.curHp -= dmg; extra = ` · Gây <strong>${dmg}</strong> sát thương!`;
+      const av = document.getElementById("bossEmoji"); av.classList.remove("shake"); void av.offsetWidth; av.classList.add("shake");
+      updateBossHud();
+    }
+    fb.innerHTML = `<div class="exp-box">✅ <strong>Chính xác! (+${gain} XP)</strong>${extra}<br>${expText}</div>`;
+  } else {
+    sfxBad(); session.combo = 0; session.wrongItems.push(item);
+    let extra = "";
+    if (session.boss) { session.boss.hearts--; extra = ` · Mất 1 tim!`; updateBossHud(); }
+    fb.innerHTML = `<div class="exp-box wrong">❌ <strong>Chưa đúng.</strong>${extra}<br>${expText}</div>`;
+  }
+  updateHud();
+  const next = document.getElementById("btnNextQ"); next.disabled = false;
+  if (session.boss && (session.boss.curHp <= 0 || session.boss.hearts <= 0)) next.textContent = "Kết thúc trận Boss →";
+}
+
+document.getElementById("btnNextQ").addEventListener("click", () => {
+  if (!session) return;
+  const endBoss = session.boss && (session.boss.curHp <= 0 || session.boss.hearts <= 0);
+  if (endBoss || session.idx + 1 >= session.items.length) finishQuiz();
+  else { session.idx++; renderQuestion(); }
+});
+
+function finishQuiz() {
+  const total = Math.max(1, session.idx + 1), pct = Math.round(session.correct / total * 100);
+  let emoji = pct >= 80 ? "🏆" : "🎯", title = "Hoàn thành!", sub = `Học sinh ${currentUser.data.name} (${currentUser.data.cls}) đã xong ${session.title}.`;
+  if (session.boss) {
+    if (session.boss.curHp <= 0) {
+      title = `Đánh bại ${session.boss.name}!`; emoji = "🏆"; sub = `Tuyệt vời! Bạn còn ${session.boss.hearts} tim.`;
+      currentUser.data.bossWin[session.boss.id] = true; currentUser.data.xp += 60; session.xpGained += 60; saveUser(); sfxWin();
+    } else if (session.boss.hearts <= 0) { title = `Hết tim trước ${session.boss.name}`; emoji = "💥"; sub = "Thử lại nhé!"; }
+    else { title = `${session.boss.name} còn ${session.boss.curHp} HP`; emoji = "⚔️"; sub = "Cố gắng giữ combo cao hơn để dứt điểm boss!"; }
+  } else if (pct >= 80) sfxWin();
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resTitle").textContent = title;
+  document.getElementById("resSub").textContent = sub;
+  document.getElementById("resScore").textContent = `${session.correct}/${total}`;
+  document.getElementById("resPct").textContent = `${pct}%`;
+  document.getElementById("resXP").textContent = `+${session.xpGained}`;
+  document.getElementById("resMaxCombo").textContent = session.maxCombo;
+  const rb = document.getElementById("btnResRetryWrong");
+  if (session.wrongItems.length) {
+    rb.style.display = "inline-flex";
+    rb.onclick = () => {
+      const re = shuffle(session.wrongItems).map(x => x.kind === "mcq"
+        ? prepareMcq({ id: x.id, topic: x.topic, q: x.q, exp: x.exp, opts: x.opts.map(o => o.text), ans: x.opts.findIndex(o => o.isAns) })
+        : prepareTf({ id: x.id, title: x.title, stem: x.stem, items: x.items }));
+      startQuizSession(`Luyện lại câu sai (${re.length})`, re, null);
+    };
+  } else rb.style.display = "none";
+  updateHud(); showView("viewResult");
+}
+
+function openReading(idx) {
+  stopTimer();
+  const tabs = document.getElementById("readTabs"); tabs.innerHTML = "";
+  DATA.passages.forEach((p, i) => {
+    const b = document.createElement("button"); b.className = "btn btn-sm tab-btn" + (i === idx ? " active" : "");
+    b.textContent = p.title; b.addEventListener("click", () => openReading(i)); tabs.appendChild(b);
+  });
+  const p = DATA.passages[idx];
+  const host = document.getElementById("readContent");
+  host.innerHTML = `<div class="passage-box">${p.text}<div class="passage-src">(${p.source})</div></div><div id="readQs" class="grid" style="gap:14px;"></div>`;
+  const qs = host.querySelector("#readQs");
+  p.questions.forEach(q => {
+    const done = !!currentUser.data.readOk[q.id];
+    const card = document.createElement("div"); card.className = "stage-card";
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+        <strong>${q.label}</strong>
+        <span class="badge ${done ? "emerald" : ""}">${done ? "ĐÃ ĐẠT" : `${q.pts.toFixed(2).replace(".",",")} điểm`}</span>
+      </div>
+      <div style="font-size:14.5px; line-height:1.5;">${q.prompt}</div>
+      <textarea rows="${q.minSentences ? 5 : 3}" placeholder="${q.minSentences ? "Viết đoạn văn khoảng 5–7 câu tại đây..." : "Ghi câu trả lời của bạn..."}"></textarea>
+      <div class="counter-meta"><span class="cnt-txt">0 từ · 0 câu</span><span>${q.minSentences ? "Mục tiêu: 5–7 câu" : ""}</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary btn-grade">⚡ Chấm điểm tự động</button>
+        <button class="btn btn-sm btn-ghost btn-hint">💡 Gợi ý tư duy mở</button>
+        <button class="btn btn-sm btn-ghost btn-ans">📖 Đáp án gợi ý</button>
+      </div>
+      <div class="hint-box hidden"></div>
+      <div class="exp-box hidden grade-box"></div>
+      <div class="ans-box hidden">${q.answer}</div>`;
+    const ta = card.querySelector("textarea"), cnt = card.querySelector(".cnt-txt");
+    ta.addEventListener("input", () => { cnt.textContent = `${countWords(ta.value)} từ · ${countSentences(ta.value)} câu`; });
+    const hBox = card.querySelector(".hint-box"), gBox = card.querySelector(".grade-box"), aBox = card.querySelector(".ans-box");
+    card.querySelector(".btn-hint").addEventListener("click", () => { hBox.innerHTML = q.hints.map((h,i)=>`• <strong>Gợi ý ${i+1}:</strong> ${h}`).join("<br>"); hBox.classList.toggle("hidden"); });
+    card.querySelector(".btn-ans").addEventListener("click", () => aBox.classList.toggle("hidden"));
+    card.querySelector(".btn-grade").addEventListener("click", () => {
+      if (!ta.value.trim()) { toast("Hãy viết câu trả lời trước khi chấm!"); return; }
+      const res = gradeByRubric(q.rubric, ta.value, q.pts, q.minSentences || 0, q.maxSentences || 99);
+      gBox.innerHTML = renderGradeHtml(res); gBox.classList.remove("hidden"); gBox.classList.toggle("wrong", res.score < q.pts * 0.5);
+      if (res.score >= q.pts * 0.6) {
+        if (!currentUser.data.readOk[q.id]) { currentUser.data.readOk[q.id] = true; currentUser.data.xp += 20; saveUser(); updateHud(); }
+        sfxOk();
+      } else sfxBad();
+    });
+    qs.appendChild(card);
+  });
+  showView("viewReading");
+}
+
+function openWriting(idx) {
+  stopTimer();
+  const tabs = document.getElementById("writeTabs"); tabs.innerHTML = "";
+  DATA.essays.forEach((e, i) => {
+    const b = document.createElement("button"); b.className = "btn btn-sm tab-btn" + (i === idx ? " active" : "");
+    b.textContent = `Đề ${i+1}`; b.addEventListener("click", () => openWriting(i)); tabs.appendChild(b);
+  });
+  const es = DATA.essays[idx];
+  const host = document.getElementById("writeContent");
+  host.innerHTML = `
+    <h3 style="margin:0 0 6px;">${es.title}</h3>
+    <div class="passage-box">${es.prompt}</div>
+    <div class="checklist" style="margin-bottom:10px;">
+      <strong style="font-size:13px; color:var(--gold);">Checklist Dàn ý theo SGK:</strong>
+      <label><input type="checkbox" /> Mở bài: Nêu rõ vấn đề nghị luận.</label>
+      <label><input type="checkbox" /> Thân bài: Giải thích vấn đề.</label>
+      <label><input type="checkbox" /> Thân bài: Bàn luận (vì sao đúng, bằng chứng cụ thể, liên hệ mở rộng).</label>
+      <label><input type="checkbox" /> Kết bài: Ý nghĩa vấn đề và phương hướng hành động.</label>
+    </div>
+    <textarea id="writeArea" rows="10" placeholder="Bắt đầu viết bài văn nghị luận (~600 chữ) của bạn tại đây..."></textarea>
+    <div class="counter-meta" style="margin:6px 0 12px;"><span id="writeCnt">0 chữ / mục tiêu ~600 chữ</span><span>0 câu</span></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" id="btnWriteGrade">⚡ Chấm tự động (5,0đ)</button>
+      <button class="btn btn-ghost btn-sm" id="btnWriteHint">💡 Gợi ý tư duy mở</button>
+      <button class="btn btn-ghost btn-sm" id="btnWriteOutline">📋 Dàn ý chi tiết</button>
+    </div>
+    <div id="writeHintBox" class="hint-box hidden"></div>
+    <div id="writeGradeBox" class="exp-box hidden"></div>
+    <div id="writeOutlineBox" class="ans-box hidden">${es.outline}</div>`;
+  const ta = host.querySelector("#writeArea"), cnt = host.querySelector("#writeCnt");
+  ta.addEventListener("input", () => {
+    const w = countWords(ta.value), s = countSentences(ta.value);
+    cnt.textContent = `${w} chữ / mục tiêu ~600 chữ`;
+    cnt.nextElementSibling.textContent = `${s} câu`;
+  });
+  host.querySelector("#btnWriteHint").addEventListener("click", () => {
+    const b = host.querySelector("#writeHintBox");
+    b.innerHTML = es.hints.map((h,i)=>`• <strong>Gợi ý ${i+1}:</strong> ${h}`).join("<br>"); b.classList.toggle("hidden");
+  });
+  host.querySelector("#btnWriteOutline").addEventListener("click", () => host.querySelector("#writeOutlineBox").classList.toggle("hidden"));
+  host.querySelector("#btnWriteGrade").addEventListener("click", () => {
+    if (!ta.value.trim()) { toast("Hãy nhập bài viết trước khi chấm!"); return; }
+    const res = gradeByRubric(es.rubric, ta.value, 5.0);
+    const gb = host.querySelector("#writeGradeBox");
+    gb.innerHTML = renderGradeHtml(res); gb.classList.remove("hidden"); gb.classList.toggle("wrong", res.score < 2.5);
+    if (res.score >= 2.5 && !currentUser.data.writeOk[es.id]) { currentUser.data.writeOk[es.id] = true; currentUser.data.xp += 40; saveUser(); updateHud(); sfxWin(); }
+    else sfxOk();
+  });
+  showView("viewWriting");
+}
+
+function launchMockExam() {
+  const p = shuffle(DATA.passages)[0];
+  const es = shuffle(DATA.essays)[0];
+  const host = document.getElementById("mockContent");
+  host.innerHTML = `
+    <h2 style="margin:0 0 4px;">Đề Thi Thử Cuối HK1 · Ngữ văn 8</h2>
+    <div style="font-size:13px; color:var(--muted);">Thí sinh: <strong>${currentUser.data.name}</strong> · Lớp: <strong>${currentUser.data.cls}</strong> · Thời gian: 90 phút</div>
+    <div class="exam-sec-title">PHẦN I. ĐỌC HIỂU (5,0 điểm) — ${p.title}</div>
+    <div class="passage-box">${p.text}<div class="passage-src">(${p.source})</div></div>
+    <div id="mockReadQs" class="grid" style="gap:12px;"></div>
+    <div class="exam-sec-title">PHẦN II. VIẾT (5,0 điểm) — ${es.title}</div>
+    <div class="stage-card">
+      <div style="font-size:14.5px; line-height:1.5;">${es.prompt}</div>
+      <textarea id="mockWriteTa" rows="9" placeholder="Trình bày bài văn nghị luận (~600 chữ)..."></textarea>
+      <div class="counter-meta"><span id="mockWriteCnt">0 chữ</span><span>Mục tiêu ~600 chữ</span></div>
+      <div id="mockWriteGrade" class="exp-box hidden"></div>
+      <div id="mockWriteOutline" class="ans-box hidden">${es.outline}</div>
+    </div>
+    <div class="nav-footer">
+      <button class="btn btn-rose" id="btnMockSubmit">📝 Nộp bài &amp; Chấm điểm toàn bài (10,0đ)</button>
+      <div id="mockScore" style="font-weight:700;"></div>
+    </div>`;
+  const rq = host.querySelector("#mockReadQs"), inputs = [];
+  p.questions.slice(0, 5).forEach(q => {
+    const c = document.createElement("div"); c.className = "stage-card";
+    c.innerHTML = `<strong>${q.label} (${q.pts.toFixed(2).replace(".",",")}đ)</strong><div style="font-size:14px;">${q.prompt}</div><textarea rows="${q.minSentences ? 4 : 2}" placeholder="Nhập câu trả lời..."></textarea><div class="exp-box hidden mg"></div><div class="ans-box hidden ma">${q.answer}</div>`;
+    inputs.push({ q, ta: c.querySelector("textarea"), mg: c.querySelector(".mg"), ma: c.querySelector(".ma") });
+    rq.appendChild(c);
+  });
+  const wta = host.querySelector("#mockWriteTa");
+  wta.addEventListener("input", () => { host.querySelector("#mockWriteCnt").textContent = `${countWords(wta.value)} chữ`; });
+
+  let graded = false;
+  function gradeAll() {
+    if (graded) return; graded = true; stopTimer();
+    let readPts = 0;
+    inputs.forEach(x => {
+      x.ta.disabled = true;
+      const r = gradeByRubric(x.q.rubric, x.ta.value, x.q.pts, x.q.minSentences || 0, x.q.maxSentences || 99);
+      readPts += r.score; x.mg.innerHTML = renderGradeHtml(r); x.mg.classList.remove("hidden"); x.ma.classList.remove("hidden");
+    });
+    wta.disabled = true;
+    const wr = gradeByRubric(es.rubric, wta.value, 5.0);
+    const wg = host.querySelector("#mockWriteGrade"); wg.innerHTML = renderGradeHtml(wr); wg.classList.remove("hidden");
+    host.querySelector("#mockWriteOutline").classList.remove("hidden");
+    const total = Math.round((readPts + wr.score) * 100) / 100;
+    host.querySelector("#mockScore").innerHTML = `Tổng điểm: <span class="grad-text" style="font-size:19px;">${total.toFixed(2)} / 10,00</span> (Đọc hiểu: ${readPts.toFixed(2)}/5đ · Viết: ${wr.score.toFixed(2)}/5đ)`;
+    host.querySelector("#btnMockSubmit").disabled = true;
+    currentUser.data.xp += Math.round(total * 10); saveUser(); updateHud(); sfxWin();
+  }
+  host.querySelector("#btnMockSubmit").addEventListener("click", gradeAll);
+  startTimer(90 * 60, () => { toast("Hết 90 phút! Tự động chấm bài."); gradeAll(); });
+  showView("viewMock");
+}
+
+document.getElementById("btnEnter").addEventListener("click", () => {
+  const n = document.getElementById("inpName").value.trim(), c = document.getElementById("inpClass").value.trim();
+  const err = document.getElementById("loginErr");
+  if (n.length < 2) { err.textContent = "Vui lòng nhập họ và tên hợp lệ."; return; }
+  if (c.length < 2) { err.textContent = "Vui lòng nhập lớp (ví dụ: 8A2)."; return; }
+  err.textContent = ""; currentUser = ensureProfile(n, c); renderLobby();
+});
+["inpName","inpClass"].forEach(id => document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnEnter").click(); }));
+document.getElementById("btnSwitchUser").addEventListener("click", () => { stopTimer(); currentUser = null; updateHud(); showView("viewLogin"); });
+document.getElementById("btnHome").addEventListener("click", () => { if (currentUser) renderLobby(); });
+document.getElementById("btnQuizBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnReadBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnWriteBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnMockBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnResLobby").addEventListener("click", () => renderLobby());
+document.getElementById("btnResReplay").addEventListener("click", () => lastReplayFn ? lastReplayFn() : renderLobby());
+document.getElementById("btnStartFull").addEventListener("click", () => launchStage(STAGES.find(s => s.type === "full")));
+document.getElementById("btnStartMock").addEventListener("click", () => launchMockExam());
+document.getElementById("btnSound").addEventListener("click", () => { soundOn = !soundOn; document.getElementById("btnSound").textContent = soundOn ? "🔊" : "🔇"; toast(soundOn ? "Đã bật âm thanh" : "Đã tắt âm thanh"); });
+</script>
+</body>
+</html>
